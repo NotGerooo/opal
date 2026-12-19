@@ -3,48 +3,34 @@
 Este archivo es la memoria del proyecto entre chats. Se actualiza al terminar cada fase.
 
 ## Estado
-- Fase actual: Fase 2 completada. Siguiente: Fase 3 (Menú principal, Cuenta y Ajustes).
+- Fase actual: Fase 3 completada. Siguiente: Fase 4 (Motor del juego Vanilla y Java).
 
 ## Fases terminadas
 - **Fase 0: Proyecto base y ventana de vidrio**
-  - Creado proyecto base con Tauri v2 + React 19 + TypeScript + Vite + Tailwind CSS v4.
-  - Integradas librerías de diseño (`motion`, `@phosphor-icons/react`) y fuentes locales (`@fontsource` para Bricolage Grotesque y Hanken Grotesk).
-  - Configurada ventana sin bordes (`decorations: false`, `transparent: true`, `shadow: true`), centrada, con tamaño 1060x660 y mínimo 900x580.
-  - Creada barra de título propia (`Titlebar.tsx`) con logo geométrico (`OpalMark`), zona de arrastre y botones nativos de ventana.
-
+  - Tauri v2 + React 19 + TypeScript + Vite + Tailwind CSS v4, fuentes locales y ventana sin bordes con `Titlebar.tsx`.
 - **Fase 1: Sistema de diseño y estructura (+ retoque sobrio Liquid Glass)**
-  - Tokens de diseño en `src/styles/tokens.css` y `@theme inline` (`src/index.css`): temas oscuro/claro, colores propios de los 5 loaders, radios, espaciado, blur y curvas.
-  - Componentes base propios en `src/components/ui/` con todos los estados (`GlassSurface`, `Button`, `IconButton`, `TextField`, `Dropdown`, `Switch`, `Slider`, `ProgressBar`, `Tooltip`, `Modal`, `LoaderBadge`/`LoaderMark`).
-  - Estructura con `Titlebar`, `Sidebar` estrecha, `SplashScreen` mínimo y `Backdrop` leyendo `/panoramas/manifest.json` con 3 panoramas SVG planos y alternativa sólida.
-  - Retoque final Liquid Glass: eliminados `useSpecularPointer`, `LiquidGlassDefs`, halos radiales del cursor y `feTurbulence`; `backdrop-filter` limpio con saturación contenida y rim light de 1px sobrio; corregido layout de `TextField` en estados `Cargando` y `Deshabilitado`.
-
+  - Tokens centralizados en `src/styles/tokens.css` y `@theme inline` (`src/index.css`).
+  - Componentes base en `src/components/ui/` con todos los estados, `Sidebar`, `SplashScreen`, `Backdrop` y `DevShowcase.tsx` (solo DEV).
+  - Liquid Glass limpio con `backdrop-filter` y rim light de 1px sobrio.
 - **Fase 2: Bienvenida y cuentas**
-  - **Backend Rust (`src-tauri/src/`):**
-    - `md5.rs`: implementación RFC 1321 MD5 propia sin crates externos + `offline_uuid_v3("OfflinePlayer:<nombre>")` y paridad `steve`/`alex` equivalente a `UUID.hashCode() & 1`.
-    - `accounts.rs`: validación estricta (3–16 chars `[A-Za-z0-9_]`), persistencia atómica en `%APPDATA%\Opal\accounts.json` (nombre, UUID, tipo `offline`/`microsoft`, ruta de skin, cuenta activa), validación de cabecera PNG (`64x64` o `64x32`, máx. 2 MB), copia segura en `%APPDATA%\Opal\skins\{uuid}.png`, lectura como data URL base64 y cambio de cuenta activa/skin.
-    - Comandos registrados en `lib.rs`: `get_accounts`, `preview_offline_uuid`, `create_offline_account`, `set_active_account`, `set_account_skin`, `get_account_skin_data_url`.
-  - **Skins por defecto:** `public/skins/steve.png` y `public/skins/alex.png` (64×64 RGBA PNG originales generados localmente).
-  - **Frontend UI (ES/EN completo, cero texto fijo):**
-    - `SkinHeadCanvas.tsx`: vista previa pixel-perfect de cabeza (base + sombrero) en `<canvas>` sin suavizado.
-    - `AccountCreateForm.tsx`: flujo reutilizable nombre → skin (drag & drop o botón PNG, seguir sin skin o guardar skin). Botón Microsoft deshabilitado como `"Disponible pronto"`.
-    - `WelcomeFlow.tsx`: animación sobria de ópalo (~3.4 s) + `"Opal"`, saltable con clic o tecla.
-    - `CreateAccountModal.tsx`: modal para crear otra cuenta sin repetir la animación de bienvenida.
-    - `AccountSwitcher.tsx`: selector arriba a la derecha con cabeza de skin, nombre, cambio de cuenta y acceso a crear nueva cuenta.
-    - `AccountPlaceholder.tsx`: perfil activo con UUID offline, cambio de skin, creación de cuenta y aviso legal.
-    - `App.tsx`: sin cuentas → bienvenida; con cuentas → menú principal base con selector.
+  - Backend Rust (`md5.rs`, `accounts.rs`, `lib.rs`), UUID offline v3, skins por defecto `steve`/`alex`, `WelcomeFlow`, `AccountCreateForm`, `CreateAccountModal` y `AccountSwitcher`.
+- **Fase 3: Menú principal, Cuenta y Ajustes (interfaz y persistencia)**
+  - Backend Rust: `system.rs` (RAM real + pickers nativos con `CREATE_NO_WINDOW`), `versions.rs` (consulta y caché atómica de `version_manifest_v2.json`), `config.rs` (ajustes completos y última versión/loader), `accounts.rs` (`delete_account`) y registro en `lib.rs`.
+  - Frontend: `PlayPage.tsx`, `VersionDropdown.tsx`, `LoaderDropdown.tsx`, `InstallProgressBar.tsx`, `AccountPage.tsx` (lista, cambio, creación, eliminación confirmada, cambio de skin y pie legal/versión) y `SettingsPage.tsx` (Juego, Pantalla y Apariencia persistentes al instante).
 
 ## Decisiones técnicas importantes
-- Liquid Glass basado exclusivamente en `backdrop-filter` limpio + rim light de 1px (sin `feTurbulence` ni halos del mouse).
-- UUID offline v3, validación de cabecera PNG y base64 implementados en Rust puro sin añadir dependencias externas para mantener rápida la compilación.
-- Skins por defecto originales 64×64 RGBA PNG para evitar assets con derechos de terceros.
-- Skins personalizadas servidas como data URL base64 desde Rust para evitar problemas de CORS o protocolos custom en WebView2.
+- Sin crates nuevos en `Cargo.toml`: RAM vía Win32 FFI (`GlobalMemoryStatusEx`), manifiesto con `curl` y selectores nativos con PowerShell `-STA` (`CREATE_NO_WINDOW`).
+- Caché local de versiones al instante con refresco en segundo plano.
+- Instalación/lanzamiento simulados en `localStorage` durante Fase 3; motor real en Fase 4.
 
 ## Problemas conocidos y pendientes
-- Pendiente para Fase 3: menú principal definitivo de Jugar (botón, dropdown de versiones con filtros y selector de loader), Cuenta completa y Ajustes completos (RAM, Java, carpeta, resolución, pantalla completa, cerrar al jugar).
-- Pendiente para Fase 8: login real de Microsoft (actualmente marcado como `"Disponible pronto"`).
+- Selectores nativos implementados solo en Windows por ahora.
+- Pendiente para Fase 4: motor real Vanilla, descargas paralelas con SHA-1 y Java automático.
+- Pendiente para Fase 5: loaders reales.
+- Pendiente para Fase 8: login real de Microsoft.
 
 ## Comandos útiles
 - Validar frontend: `npm run build`
 - Validar Rust: `cargo check --manifest-path "src-tauri/Cargo.toml"`
-- Ver la app en desarrollo: `npm run tauri dev`
+- Ver la app: `npm run tauri dev`
 - Cerrar la app: `Get-Process opal -ErrorAction SilentlyContinue | Stop-Process -Force`
