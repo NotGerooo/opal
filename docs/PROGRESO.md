@@ -26,7 +26,7 @@ Este archivo es la memoria del proyecto entre chats. Se actualiza al terminar ca
 ## Decisiones técnicas importantes
 - Crates añadidos al motor: `ureq`, `zip` (`deflate`), `sha1`, `sha2` con descargas concurrentes vía `std::thread::scope` para mantener rápida la compilación dev.
 - Java automático prioriza runtimes existentes en `runtime/` o en el sistema; si falta, descarga Mojang runtime o Adoptium Temurin ZIP con SHA-256.
-- Errores del motor devueltos como códigos (`ERR_OFFLINE`, `ERR_DISK_FULL`, `ERR_HASH`, `ERR_JAVA_MANUAL`, `ERR_CRASH`) traducidos a mensajes claros en español e inglés.
+- Errores del motor devueltos como códigos (`ERR_OFFLINE`, `ERR_DISK_FULL`, `ERR_HASH`, `ERR_JAVA_MANUAL`, `ERR_CRASH`) traducidos a español e inglés.
 
 ## Problemas conocidos y pendientes
 - Loaders (`fabric`, `forge`, `neoforge`, `quilt`) bloqueados con aviso hasta Fase 5.
