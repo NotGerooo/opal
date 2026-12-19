@@ -1,0 +1,25 @@
+{
+  "appName": "Opal",
+  "window": {
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore",
+    "close": "Close"
+  },
+  "phase0": {
+    "eyebrow": "Phase 0 · Window and glass",
+    "title": "Test surface",
+    "description": "Frameless rounded window with a custom titlebar and GPU-accelerated blurred glass over the panorama.",
+    "themeLabel": "Theme",
+    "themeDark": "Dark",
+    "themeLight": "Light",
+    "backdropLabel": "Background",
+    "backdropPanorama": "Panorama",
+    "backdropSolid": "Solid",
+    "blurLabel": "Blur",
+    "runtimeLabel": "Glass mode",
+    "runtimeCss": "CSS backdrop-filter",
+    "platformFallback": "Desktop",
+    "legal": "Opal is not affiliated with Mojang or Microsoft."
+  }
+}

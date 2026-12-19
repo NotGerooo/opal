@@ -1,0 +1,87 @@
+# OPAL — reglas del proyecto (léelas SIEMPRE antes de trabajar)
+
+## 1. Qué es Opal
+Launcher de Minecraft Java hiper minimalista para gente que no sabe de launchers. Abres, creas tu cuenta, eliges versión y loader, y juegas. Cero configuración obligatoria. Debe abrir rápido, verse espectacular y no parecer hecho con IA.
+
+Stack: Tauri v2, Rust (2021), React, TypeScript (estricto), Vite, Tailwind CSS v4. Solo Windows por ahora, pero escribe el código de Rust para que portarlo a Linux y macOS después sea fácil (rutas con APIs multiplataforma, código de Windows aislado en módulos propios).
+Nombre del paquete de Rust: opal (el ejecutable de desarrollo es opal.exe). Identificador de la app: com.notgerooo.opal. Repositorio: github.com/NotGerooo/opal (público). Carpeta de datos del usuario: %APPDATA%\Opal (config, cuentas, skins, runtime, registros). Carpeta del juego por defecto: %APPDATA%\Opal\minecraft (el usuario puede cambiarla en Ajustes).
+
+## 2. Cómo se trabaja
+- AL INICIAR CUALQUIER TAREA: lee este archivo y docs/PROGRESO.md. Ahí está lo que ya se hizo, las decisiones tomadas y lo que sigue. Cada fase se hace en un chat nuevo, así que PROGRESO.md es tu única memoria entre chats. Si la fase anterior no figura como terminada, avísame antes de empezar.
+- Se trabaja por fases. Cada fase es grande: avanza de corrido varios archivos y módulos antes de detenerte. No hagas entregas minúsculas.
+- NUNCA empieces la fase siguiente sin que yo lo diga. Al terminar una fase haz esto, en este orden: (1) valida con build/check, (2) commit y push si todo pasó, (3) actualiza docs/PROGRESO.md (fase terminada, qué se hizo, decisiones importantes, cosas pendientes, problemas conocidos) y vuelve a hacer commit y push, (4) abre la app para que yo la vea (sección 3), (5) escríbeme un resumen de máximo 8 líneas: qué quedó hecho, qué decisión tomaste que yo deba conocer, qué falta, (6) DETENTE y espera mi respuesta.
+- Si te pido cambios, haz solo esos cambios, valida, haz commit, actualiza PROGRESO.md si cambia algo importante y vuelve a abrir la app.
+- Puedes instalar cualquier paquete de npm o crate de cargo que mejore el resultado, usar la terminal, buscar documentación en internet y usar el navegador. No te limites. Lo único que no haces: tocar archivos o carpetas fuera de la carpeta del proyecto, o subir secretos a Git.
+- Si algo es ambiguo, elige la opción más sencilla que respete estas reglas y cuéntamelo en el resumen. Solo me preguntas si una decisión es irreversible o cambia el diseño aprobado. Yo no manipulo carpetas ni archivos a mano: todo lo haces tú por terminal.
+
+## 3. Compilación, validación y ver la app
+- Estamos en Windows con PowerShell. No uses && ni || para encadenar comandos (usa ; o comandos separados). Usa comillas en las rutas.
+- Cambios en src/ (frontend): valida SOLO con `npm run build`.
+- Cambios en src-tauri/ (Rust): valida SOLO con `cargo check --manifest-path src-tauri/Cargo.toml`.
+- PROHIBIDO ejecutar `npm run tauri build` durante el desarrollo. Solo se usa cuando yo pida un release oficial.
+- Mantén rápida la compilación: perfil de desarrollo de Cargo con debug reducido (debug = "line-tables-only" o 0), incremental = true, dependencias pesadas con opt-level = 1 o 2 en el perfil dev, y compilación en paralelo con todos los núcleos. Meta: validar en unos 30 segundos o menos (la primera compilación de Tauri tarda más y es normal).
+- Si una validación falla: lee el error completo, corrige y vuelve a validar. Máximo 3 intentos por el mismo error; si sigues atascado, explícame el error con claridad y detente.
+- Abrir la app para que yo la vea: antes de validar o abrirla, cierra cualquier instancia anterior con `Get-Process opal -ErrorAction SilentlyContinue | Stop-Process -Force` y libera el puerto de desarrollo (1420) si quedó ocupado. Después ejecuta `npm run tauri dev`. La primera compilación puede tardar varios minutos: espera con paciencia, no la canceles. Es normal que el comando no termine porque la app queda abierta: sigue con tu resumen cuando veas en la salida que la app ya está corriendo.
+- Mientras la app esté abierta en modo desarrollo, los cambios de frontend se ven solos y los de Rust recompilan solos. Si necesitas ejecutar `cargo check` cierra la app primero (compiten por la carpeta target).
+
+## 4. Git
+- Haz commit y push a `main` automáticamente solo cuando la validación pase.
+- Mensajes de commit en español, cortos, con prefijo: feat:, fix:, style:, refactor:, chore:, docs:.
+- Nunca uses force push. Nunca subas claves, tokens, el archivo de llaves de firma ni .env. Revisa que .gitignore los excluya.
+
+## 5. Calidad de código
+- TypeScript estricto, sin `any` salvo casos justificados con comentario.
+- Archivos de máximo unas 350 líneas: divide en módulos y componentes pequeños.
+- Prohibido dejar código resumido o comentarios como "// resto del código igual". Todo archivo que escribas debe quedar completo y funcional.
+- Maneja los errores: nada de unwrap() en Rust sobre cosas que pueden fallar (red, disco, JSON). Los errores llegan a la interfaz con mensajes humanos y claros.
+- En Windows, todo comando externo lanzado desde Rust debe usar `.creation_flags(0x08000000)` (CREATE_NO_WINDOW), salvo el proceso del juego si necesita su ventana.
+- Descargas: en paralelo, con verificación de hash SHA-1 cuando Mojang lo provea, reintentos y reanudación segura. Emite eventos de progreso a la interfaz.
+- Textos de la interfaz en dos idiomas (español e inglés) desde el principio, con archivos de traducción. Nada de texto fijo dentro de los componentes.
+- Rendimiento de arranque: la ventana debe aparecer casi al instante con una pantalla de carga mínima. Carga perezosa de pantallas pesadas. Nada de trabajo de red bloqueando el primer pintado.
+
+## 6. Dirección de arte (esto define si el proyecto sale bien o mal)
+Concepto: Liquid Glass. Superficies de vidrio translúcido con desenfoque, bordes finos de luz, mucho espacio vacío, jerarquía clarísima. Elegancia silenciosa, no decoración.
+
+Estructura visual:
+- Ventana sin bordes del sistema, esquinas redondeadas, barra de título propia con minimizar, maximizar y cerrar, y zona de arrastre.
+- Tema oscuro y claro, cambiable en Ajustes. Por defecto sigue al sistema.
+- Fondo principal: un panorama (imagen ancha) a pantalla completa con un movimiento lento y suave, desenfocado donde haya vidrio encima. Alternativa en Ajustes: color sólido (negro o blanco según tema). NUNCA degradados.
+- La interfaz es casi monocroma. Los únicos colores con identidad son los de los loaders (sección 7).
+
+Cómo NO debe verse (regla anti "hecho con IA", cúmplela al pie de la letra):
+- Prohibido: degradados morados, azules o rosados; texto con degradado; esferas o manchas de luz difusa ("glow orbs"); brillos decorativos en todo; sombras enormes y borrosas en todo.
+- Prohibido usar emojis como íconos o decoración.
+- Prohibido el patrón de rejillas de tarjetas idénticas con borde, esquina muy redondeada y sombra. Usa vidrio solo donde aporta, y con tamaños y radios pensados.
+- Prohibido el copy genérico: "Bienvenido de nuevo", "Potencia tu experiencia", "Descubre", "Experiencia fluida". Los textos son cortos, directos y con personalidad sobria.
+- Prohibido mezclar familias de íconos. Usa UNA sola familia coherente (Phosphor Icons en peso "light" o "regular") y ajusta el grosor. Los logos de loaders van como SVG simples propios.
+- Tipografía con carácter, empaquetada localmente con @fontsource (no CDN, la app funciona sin internet). Propuesta: "Bricolage Grotesque" para títulos y "Hanken Grotesk" para texto. Si ves una combinación mejor, justifícala en el resumen.
+- Todo valor de diseño sale de tokens definidos una sola vez (colores, radios, espaciados, desenfoques, duraciones). Nada de valores sueltos. Escala de espaciado coherente, alineaciones exactas, radios consistentes por jerarquía (no el mismo radio gigante en todo).
+- Movimiento con intención: resortes suaves (spring) o curvas de easing bien elegidas, duraciones entre 180 y 450 ms para interacciones, sin rebotes exagerados. Usa la librería "motion". Respeta prefers-reduced-motion. Todo movimiento debe sentirse físico y fluido, a 60 fps.
+- Estados completos en todo componente: normal, hover, presionado, foco visible por teclado, deshabilitado, cargando, error. Los componentes de Opal deben parecer diseñados, no ensamblados.
+- Antes de dar una pantalla por terminada, revísala contra esta lista. Si algo se parece a una plantilla genérica de IA, rehazlo.
+
+## 7. Producto — decisiones ya tomadas (no las cambies)
+Primer inicio:
+- Animación de bienvenida minimalista, fluida y de buen tamaño (ocupa buena parte de la pantalla), de unos 3 a 4 segundos, que se pueda saltar. Después aparece: "¿Cuál es tu nombre?" con un campo, y debajo el botón "Iniciar con cuenta offline" y, de otro color, "Iniciar con Microsoft".
+- Al crear la cuenta offline el usuario puede subir su propia skin (PNG 64x64 o 64x32) o seguir sin skin. Si no sube skin, se usa la skin por defecto de Minecraft (Steve o Alex, según el UUID offline del nombre). La cabeza de la skin se muestra como avatar en el selector de cuentas.
+- Después va directo al menú principal. Todo se hace desde el inicio: el usuario no debería configurar nada más para jugar.
+- Al abrir el launcher en usos siguientes: pantalla de carga mínima y directo al menú principal.
+
+Menú principal:
+- Centro de la pantalla: el botón JUGAR (pequeño, elegante, no gigante), y justo debajo el selector de versión. El selector de versión es un dropdown que se abre hacia abajo (versión de Minecraft, con filtro de releases y opción para ver snapshots y versiones antiguas), y a su derecha el selector de loader.
+- Loaders: Vanilla (por defecto, sin etiqueta "por defecto"), Fabric, Forge, NeoForge, Quilt. Cada uno con logo simple, nombre y su propio color: Vanilla beige claro, Fabric beige tostado, Forge naranja, NeoForge ámbar rojizo, Quilt un tono propio que no choque. Deben ser distinguibles entre sí.
+- Si la versión elegida no está instalada, el botón dice "Instalar" (en inglés "Install"). Al pulsarlo descarga todo automáticamente (incluido Java si falta) y después pasa a "Jugar". El progreso se ve en una barra flotante de vidrio en la parte baja, con texto vivo del proceso (por ejemplo "Instalando librerías 52/85").
+- Arriba a la derecha: selector de cuenta con cabeza de skin y nombre. Dropdown: lista de cuentas, "Crear cuenta nueva" y cambiar de cuenta.
+- Barra lateral estrecha: arriba "Jugar" y "Cuenta"; abajo "Ajustes". Nada más. No hay instalaciones, perfiles ni noticias.
+
+Ajustes (todos con control claro y valores por defecto sensatos): RAM (control deslizante con límites según la RAM del equipo), ruta de Java (automática; si no hay Java compatible lo descarga solo; opción de elegir una manual), carpeta del juego, resolución, iniciar en pantalla completa, cerrar el launcher al jugar, idioma (español/inglés), tema (sistema/oscuro/claro), fondo (panorama/sólido).
+
+Java: el launcher detecta el Java correcto según la versión de Minecraft. Si no existe, lo descarga e instala solo en %APPDATA%\Opal\runtime, mostrando el progreso. El usuario nunca instala Java a mano.
+
+## 8. Marca y legalidad
+- Opal no es un producto oficial de Minecraft. Incluye en "Cuenta" o en un pie discreto: "Opal no está afiliado a Mojang ni a Microsoft."
+- No incluyas imágenes, logos ni texturas con derechos de terceros. Los panoramas deben ser libres de derechos o propios. Mientras yo los entrego, usa panoramas de relleno neutros en /public/panoramas con un manifest.json que permita agregar o rotar imágenes sin tocar código.
+
+## 9. Orden de las fases
+0 Proyecto base y ventana de vidrio. 1 Sistema de diseño y estructura. 2 Bienvenida y cuentas. 3 Menú principal, Cuenta y Ajustes (solo interfaz). 4 Motor del juego Vanilla y Java. 5 Loaders. 6 Skins dentro del juego. 7 Instalador y actualizador. 8 Login de Microsoft. 9 Pulido final, tutorial y música.
+

@@ -1,0 +1,16 @@
+{
+  "panoramas": [
+    {
+      "id": "horizon-slate",
+      "label": "Basalto y niebla",
+      "file": "/panoramas/horizon-slate.png",
+      "theme": "dark"
+    },
+    {
+      "id": "horizon-limestone",
+      "label": "Caliza y alba",
+      "file": "/panoramas/horizon-limestone.png",
+      "theme": "light"
+    }
+  ]
+}

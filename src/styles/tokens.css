@@ -1,0 +1,82 @@
+/* Opal — tokens de diseño (Liquid Glass monocromo) */
+
+:root {
+  /* Tipografía empaquetada localmente */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+
+  /* Escala de radios por jerarquía */
+  --radius-window: 16px;
+  --radius-panel: 20px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+
+  /* Desenfoques y duraciones */
+  --glass-blur: 22px;
+  --glass-saturate: 135%;
+  --duration-fast: 180ms;
+  --duration-normal: 280ms;
+  --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Espaciado base */
+  --titlebar-height: 40px;
+
+  /* Identidad de loaders (reservada para fases siguientes) */
+  --loader-vanilla: #dfd5c2;
+  --loader-fabric: #c7b194;
+  --loader-forge: #d47b3c;
+  --loader-neoforge: #b94a36;
+  --loader-quilt: #7f9a88;
+}
+
+/* Tema oscuro (por defecto) */
+:root[data-theme="dark"] {
+  --bg-solid: #0f1011;
+  --bg-frame: rgba(15, 16, 17, 0.72);
+  --text-primary: #f2f1ed;
+  --text-secondary: rgba(242, 241, 237, 0.72);
+  --text-muted: rgba(242, 241, 237, 0.5);
+
+  --glass-bg: rgba(18, 20, 21, 0.48);
+  --glass-bg-elevated: rgba(24, 26, 28, 0.58);
+  --glass-bg-hover: rgba(255, 255, 255, 0.08);
+  --glass-bg-active: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-strong: rgba(255, 255, 255, 0.24);
+  --glass-highlight: rgba(255, 255, 255, 0.18);
+  --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+
+  --window-border: rgba(255, 255, 255, 0.12);
+  --control-fill: rgba(242, 241, 237, 0.92);
+  --control-fill-text: #111213;
+  --control-track: rgba(255, 255, 255, 0.16);
+  --control-hover-close: rgba(198, 68, 60, 0.88);
+  --panorama-scrim: rgba(10, 11, 12, 0.28);
+  --focus-ring: rgba(242, 241, 237, 0.65);
+}
+
+/* Tema claro */
+:root[data-theme="light"] {
+  --bg-solid: #eceae5;
+  --bg-frame: rgba(236, 234, 229, 0.78);
+  --text-primary: #171819;
+  --text-secondary: rgba(23, 24, 25, 0.72);
+  --text-muted: rgba(23, 24, 25, 0.5);
+
+  --glass-bg: rgba(246, 245, 241, 0.52);
+  --glass-bg-elevated: rgba(250, 249, 246, 0.68);
+  --glass-bg-hover: rgba(23, 24, 25, 0.06);
+  --glass-bg-active: rgba(23, 24, 25, 0.11);
+  --glass-border: rgba(23, 24, 25, 0.1);
+  --glass-border-strong: rgba(23, 24, 25, 0.2);
+  --glass-highlight: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 18px 44px rgba(23, 24, 25, 0.12);
+
+  --window-border: rgba(23, 24, 25, 0.12);
+  --control-fill: #171819;
+  --control-fill-text: #f5f4f0;
+  --control-track: rgba(23, 24, 25, 0.14);
+  --control-hover-close: rgba(198, 68, 60, 0.9);
+  --panorama-scrim: rgba(242, 240, 235, 0.18);
+  --focus-ring: rgba(23, 24, 25, 0.55);
+}

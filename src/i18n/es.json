@@ -1,0 +1,25 @@
+{
+  "appName": "Opal",
+  "window": {
+    "minimize": "Minimizar",
+    "maximize": "Maximizar",
+    "restore": "Restaurar",
+    "close": "Cerrar"
+  },
+  "phase0": {
+    "eyebrow": "Fase 0 · Ventana y vidrio",
+    "title": "Superficie de prueba",
+    "description": "Ventana sin bordes con esquinas redondeadas, barra de título propia y vidrio desenfocado por GPU sobre el panorama.",
+    "themeLabel": "Tema",
+    "themeDark": "Oscuro",
+    "themeLight": "Claro",
+    "backdropLabel": "Fondo",
+    "backdropPanorama": "Panorama",
+    "backdropSolid": "Sólido",
+    "blurLabel": "Desenfoque",
+    "runtimeLabel": "Modo de vidrio",
+    "runtimeCss": "CSS backdrop-filter",
+    "platformFallback": "Escritorio",
+    "legal": "Opal no está afiliado a Mojang ni a Microsoft."
+  }
+}
