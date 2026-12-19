@@ -6,6 +6,18 @@ import { LoaderDropdown } from "../components/LoaderDropdown";
 import { InstallProgressBar, type TaskProgressState } from "../components/InstallProgressBar";
 import type { LoaderId } from "../lib/loaders";
 import { getCachedVersionManifest, instanceKey, refreshVersionManifest, type VersionEntry } from "../lib/versions";
+import {
+  cancelEngineTask,
+  formatEngineProgressLabel,
+  formatSpeed,
+  getEngineStatus,
+  installVanillaVersion,
+  launchVanillaVersion,
+  onEngineProgress,
+  onEngineState,
+  translateEngineError,
+  type EngineProgressEvent,
+} from "../lib/engine";
 import type { Messages } from "../i18n";
 
 interface PlayPageProps {
@@ -13,31 +25,45 @@ interface PlayPageProps {
   selectedVersion: string | null;
   selectedLoader: LoaderId;
   installedKeys: string[];
+  hasActiveAccount: boolean;
   onVersionChange: (versionId: string) => void;
   onLoaderChange: (loader: LoaderId) => void;
-  onMarkInstalled: (key: string) => void;
+  onRefreshInstalled: () => Promise<void>;
 }
 
 const IDLE: TaskProgressState = { visible: false, label: "", percent: 0, speedText: "", error: null, cancellable: true };
 
 export function PlayPage({
-  messages, selectedVersion, selectedLoader, installedKeys, onVersionChange, onLoaderChange, onMarkInstalled,
+  messages, selectedVersion, selectedLoader, installedKeys, hasActiveAccount, onVersionChange, onLoaderChange, onRefreshInstalled,
 }: PlayPageProps) {
   const [versions, setVersions] = useState<VersionEntry[]>([]);
   const [loadingManifest, setLoadingManifest] = useState(true);
   const [notice, setNotice] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "installing" | "playing">("idle");
   const [progress, setProgress] = useState<TaskProgressState>(IDLE);
-  const timerRef = useRef<number | null>(null);
+  const lastActionRef = useRef<"install" | "launch">("install");
+  const hideTimerRef = useRef<number | null>(null);
+  const messagesRef = useRef(messages);
+  messagesRef.current = messages;
 
-  const clearTimer = useCallback(() => {
-    if (timerRef.current !== null) {
-      window.clearInterval(timerRef.current);
-      timerRef.current = null;
+  const clearHideTimer = useCallback(() => {
+    if (hideTimerRef.current !== null) {
+      window.clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = null;
     }
   }, []);
 
-  useEffect(() => clearTimer, [clearTimer]);
+  const applyProgress = useCallback((ev: EngineProgressEvent) => {
+    clearHideTimer();
+    setProgress({
+      visible: true,
+      label: formatEngineProgressLabel(ev, messagesRef.current),
+      percent: Math.max(0, Math.min(100, ev.percent)),
+      speedText: formatSpeed(ev.speedBps),
+      error: null,
+      cancellable: ev.stage !== "launching",
+    });
+  }, [clearHideTimer]);
 
   useEffect(() => {
     let active = true;
@@ -56,7 +82,7 @@ export function PlayPage({
         setNotice(null);
         if (!selectedVersion && fresh.latest.release) onVersionChange(fresh.latest.release);
       } catch {
-        if (active && !cached?.versions?.length) setNotice(messages.play.manifestError);
+        if (active && !cached?.versions?.length) setNotice(messagesRef.current.play.manifestError);
       } finally {
         if (active) setLoadingManifest(false);
       }
@@ -65,6 +91,47 @@ export function PlayPage({
     return () => { active = false; };
   }, []);
 
+  useEffect(() => {
+    let mounted = true;
+    let unProgress: (() => void) | null = null;
+    let unState: (() => void) | null = null;
+
+    void getEngineStatus().then((snap) => {
+      if (!mounted) return;
+      setStatus(snap.status);
+      if (snap.progress && snap.status !== "idle") applyProgress(snap.progress);
+    });
+
+    void onEngineProgress((ev) => {
+      if (mounted) applyProgress(ev);
+    }).then((fn) => { if (mounted) unProgress = fn; else fn(); });
+
+    void onEngineState((ev) => {
+      if (!mounted) return;
+      clearHideTimer();
+      setStatus(ev.status);
+      if (ev.status === "playing") {
+        void onRefreshInstalled();
+        setProgress({ visible: true, label: messagesRef.current.play.progressLaunching, percent: 100, speedText: "", error: null, cancellable: false });
+        hideTimerRef.current = window.setTimeout(() => setProgress(IDLE), 1300);
+      } else if (ev.status === "idle") {
+        void onRefreshInstalled();
+        if (ev.error) {
+          setProgress({ visible: true, label: "", percent: 100, speedText: "", error: translateEngineError(ev.error, messagesRef.current), cancellable: false });
+        } else {
+          hideTimerRef.current = window.setTimeout(() => setProgress(IDLE), 350);
+        }
+      }
+    }).then((fn) => { if (mounted) unState = fn; else fn(); });
+
+    return () => {
+      mounted = false;
+      clearHideTimer();
+      if (unProgress) unProgress();
+      if (unState) unState();
+    };
+  }, [applyProgress, clearHideTimer, onRefreshInstalled]);
+
   const effectiveVersion = useMemo(
     () => selectedVersion ?? versions.find((v) => v.type === "release")?.id ?? null,
     [selectedVersion, versions],
@@ -72,52 +139,32 @@ export function PlayPage({
   const currentKey = effectiveVersion ? instanceKey(effectiveVersion, selectedLoader) : null;
   const isInstalled = currentKey ? installedKeys.includes(currentKey) : false;
 
-  function startInstall() {
-    if (!effectiveVersion || !currentKey) return;
-    clearTimer();
+  const runAction = useCallback(async (mode: "install" | "launch") => {
+    if (!effectiveVersion) return;
+    if (selectedLoader !== "vanilla") { setNotice(messages.play.loaderPending); return; }
+    if (mode === "launch" && !hasActiveAccount) { setNotice(messages.play.noAccount); return; }
+    setNotice(null);
+    clearHideTimer();
+    lastActionRef.current = mode;
     setStatus("installing");
-    let step = 0;
-    setProgress({ visible: true, label: messages.play.progressJava, percent: 4, speedText: "14.2 MB/s", error: null, cancellable: true });
-    timerRef.current = window.setInterval(() => {
-      step += 1;
-      const pct = Math.min(100, step * 5);
-      let label = messages.play.progressJava;
-      let speed = "12.8 MB/s";
-      if (pct >= 20 && pct < 60) {
-        label = `${messages.play.progressLibraries} ${Math.min(85, Math.round(((pct - 20) / 40) * 85))}/85`;
-        speed = "24.6 MB/s";
-      } else if (pct >= 60 && pct < 92) {
-        label = `${messages.play.progressAssets} ${Math.min(140, Math.round(((pct - 60) / 32) * 140))}/140`;
-        speed = "31.2 MB/s";
-      } else if (pct >= 92) {
-        label = messages.play.progressFinalize;
-        speed = "";
-      }
-      setProgress({ visible: true, label, percent: pct, speedText: speed, error: null, cancellable: true });
-      if (pct >= 100) {
-        clearTimer();
-        onMarkInstalled(currentKey);
-        setStatus("idle");
-        window.setTimeout(() => setProgress(IDLE), 450);
-      }
-    }, 180);
-  }
+    setProgress({ visible: true, label: messages.play.progressManifest, percent: 2, speedText: "", error: null, cancellable: true });
+    try {
+      if (mode === "install") await installVanillaVersion(effectiveVersion);
+      else await launchVanillaVersion(effectiveVersion);
+    } catch (err) {
+      const raw = err instanceof Error ? err.message : String(err);
+      setStatus("idle");
+      setProgress({ visible: true, label: "", percent: 100, speedText: "", error: translateEngineError(raw, messages), cancellable: false });
+    }
+  }, [clearHideTimer, effectiveVersion, hasActiveAccount, messages, selectedLoader]);
 
-  function startLaunch() {
-    clearTimer();
-    setStatus("playing");
-    setProgress({ visible: true, label: messages.play.progressLaunching, percent: 100, speedText: "", error: null, cancellable: false });
-    window.setTimeout(() => setProgress(IDLE), 1400);
-    window.setTimeout(() => setStatus("idle"), 4200);
-  }
-
-  function handleCancel() {
-    clearTimer();
-    setStatus("idle");
-    setProgress(IDLE);
-  }
+  const handleCancel = useCallback(() => {
+    void cancelEngineTask();
+    setProgress((p) => ({ ...p, cancellable: false }));
+  }, []);
 
   const label = status === "playing" ? messages.play.actionPlaying : isInstalled ? messages.play.actionPlay : messages.play.actionInstall;
+  const loaderUnsupported = selectedLoader !== "vanilla";
 
   return (
     <div className="relative flex h-full w-full flex-col items-center justify-center px-6 pb-10">
@@ -125,9 +172,9 @@ export function PlayPage({
         <Button
           variant="primary"
           size="lg"
-          disabled={!effectiveVersion || status === "playing"}
+          disabled={!effectiveVersion || status === "playing" || loaderUnsupported}
           loading={status === "installing"}
-          onClick={() => { if (status === "idle" && effectiveVersion) { if (isInstalled) startLaunch(); else startInstall(); } }}
+          onClick={() => { if (status === "idle" && effectiveVersion) void runAction(isInstalled ? "launch" : "install"); }}
           leftIcon={status === "playing" ? undefined : isInstalled ? <Play size={15} weight="fill" /> : <DownloadSimple size={15} weight="regular" />}
           className="min-w-[152px] px-7"
         >
@@ -135,28 +182,14 @@ export function PlayPage({
         </Button>
 
         <div className="flex items-center gap-2.5">
-          <VersionDropdown
-            versions={versions}
-            value={effectiveVersion}
-            activeLoader={selectedLoader}
-            installedKeys={installedKeys}
-            loading={loadingManifest}
-            disabled={status !== "idle"}
-            messages={messages}
-            onChange={onVersionChange}
-          />
-          <LoaderDropdown
-            value={selectedLoader}
-            disabled={status !== "idle"}
-            messages={messages}
-            onChange={onLoaderChange}
-          />
+          <VersionDropdown versions={versions} value={effectiveVersion} activeLoader={selectedLoader} installedKeys={installedKeys} loading={loadingManifest} disabled={status !== "idle"} messages={messages} onChange={onVersionChange} />
+          <LoaderDropdown value={selectedLoader} disabled={status !== "idle"} messages={messages} onChange={(l) => { setNotice(null); onLoaderChange(l); }} />
         </div>
 
-        {notice ? <p className="text-[12px] text-[var(--text-muted)]">{notice}</p> : null}
+        {loaderUnsupported ? <p className="text-[12px] text-[var(--text-muted)]">{messages.play.loaderPending}</p> : notice ? <p className="text-[12px] text-[var(--text-muted)]">{notice}</p> : null}
       </div>
 
-      <InstallProgressBar state={progress} messages={messages} onCancel={handleCancel} onRetry={startInstall} onDismiss={() => setProgress(IDLE)} />
+      <InstallProgressBar state={progress} messages={messages} onCancel={handleCancel} onRetry={() => { void runAction(lastActionRef.current); }} onDismiss={() => setProgress(IDLE)} />
     </div>
   );
 }

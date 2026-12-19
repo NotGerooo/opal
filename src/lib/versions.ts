@@ -14,23 +14,22 @@ export interface VersionManifestCache {
   fetchedAt: number;
 }
 
-const KEY = "opal.installed.sim.v1";
 export const instanceKey = (v: string, l: LoaderId) => `${v}::${l}`;
 
-export function loadSimulatedInstalled(): string[] {
+export async function listInstalledVanillaVersions(gameDir?: string | null): Promise<string[]> {
   try {
-    const raw = window.localStorage.getItem(KEY);
-    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
-    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
-  } catch { return []; }
-}
-
-export function saveSimulatedInstalled(keys: string[]): void {
-  try { window.localStorage.setItem(KEY, JSON.stringify(keys)); } catch {}
+    return await invoke<string[]>("list_installed_versions", { gameDir: gameDir ?? null });
+  } catch {
+    return [];
+  }
 }
 
 export async function getCachedVersionManifest(): Promise<VersionManifestCache | null> {
-  try { return await invoke<VersionManifestCache | null>("get_cached_version_manifest"); } catch { return null; }
+  try {
+    return await invoke<VersionManifestCache | null>("get_cached_version_manifest");
+  } catch {
+    return null;
+  }
 }
 
 export const refreshVersionManifest = () =>

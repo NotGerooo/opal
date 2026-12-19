@@ -35,10 +35,13 @@ export function InstallProgressBar({ state, messages, onCancel, onRetry, onDismi
         >
           <div className={`opal-glass-elevated flex items-center gap-3.5 rounded-[var(--radius-surface)] px-4 py-3 ${state.error ? "!border-[var(--state-error-border)] !bg-[var(--state-error-bg)]" : ""}`}>
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-              <div className="flex items-center justify-between gap-3 text-[12px]">
-                <span className={`flex min-w-0 items-center gap-1.5 font-medium ${state.error ? "text-[var(--state-error)]" : "text-[var(--text-primary)]"}`}>
+              <div className="flex items-start justify-between gap-3 text-[12px]">
+                <span
+                  title={state.error ?? state.label}
+                  className={`flex min-w-0 items-center gap-1.5 font-medium ${state.error ? "text-[var(--state-error)]" : "text-[var(--text-primary)]"}`}
+                >
                   {state.error ? <WarningCircle size={14} weight="regular" className="shrink-0" /> : null}
-                  <span className="truncate">{state.error ?? state.label}</span>
+                  <span className={state.error ? "line-clamp-2" : "truncate"}>{state.error ?? state.label}</span>
                 </span>
                 {!state.error ? (
                   <span className="flex shrink-0 items-center gap-2 tabular-nums text-[var(--text-muted)]">

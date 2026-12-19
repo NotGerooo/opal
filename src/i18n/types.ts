@@ -36,8 +36,12 @@ export interface Messages {
     versionPlaceholder: string; versionSearchPlaceholder: string; loaderLabel: string;
     filterSnapshots: string; filterOld: string; typeRelease: string; typeSnapshot: string;
     typeOld: string; installedLabel: string; refreshing: string; manifestError: string;
-    progressJava: string; progressLibraries: string; progressAssets: string;
-    progressFinalize: string; progressLaunching: string; progressError: string;
+    progressManifest: string; progressJava: string; progressJavaDownload: string;
+    progressJavaExtract: string; progressLibraries: string; progressNatives: string;
+    progressAssets: string; progressFinalize: string; progressLaunching: string;
+    progressError: string; loaderPending: string; noAccount: string;
+    errOffline: string; errDiskFull: string; errHash: string;
+    errJavaManual: string; errCrashed: string;
   };
   account: { eyebrow: string; title: string; description: string; emptyState: string };
   settings: {

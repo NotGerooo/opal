@@ -13,7 +13,7 @@ import { SettingsPage } from "./pages/SettingsPage";
 import { getMessages, resolveLocale } from "./i18n";
 import { EMPTY_ACCOUNTS_STORE, getAccountSkinDataUrl, getAccounts, getActiveAccount, setActiveAccount, type AccountsStore } from "./lib/accounts";
 import { DEFAULT_SETTINGS, getAppVersion, getDefaultGameDir, getSystemLocale, getSystemMemoryMb, loadSettings, resolveTheme, saveSettings, type AppSettings } from "./lib/settings";
-import { loadSimulatedInstalled, saveSimulatedInstalled } from "./lib/versions";
+import { instanceKey, listInstalledVanillaVersions } from "./lib/versions";
 import type { LoaderId } from "./lib/loaders";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -26,7 +26,7 @@ export function App() {
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
   const [accountsStore, setAccountsStore] = useState<AccountsStore>(EMPTY_ACCOUNTS_STORE);
   const [skinCache, setSkinCache] = useState<Record<string, string>>({});
-  const [installedKeys, setInstalledKeys] = useState<string[]>(() => loadSimulatedInstalled());
+  const [installedKeys, setInstalledKeys] = useState<string[]>([]);
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [osLocale, setOsLocale] = useState<string | null>(null);
   const [appVersion, setAppVersion] = useState("0.1.0");
@@ -53,6 +53,12 @@ export function App() {
     return () => m.removeEventListener("change", l);
   }, []);
 
+  const refreshInstalled = useCallback(async (dirOverride?: string | null) => {
+    const dir = dirOverride === undefined ? settings.gameDir : dirOverride;
+    const versions = await listInstalledVanillaVersions(dir);
+    setInstalledKeys(versions.map((v) => instanceKey(v, "vanilla")));
+  }, [settings.gameDir]);
+
   useEffect(() => {
     let active = true;
     const t0 = performance.now();
@@ -68,6 +74,8 @@ export function App() {
       if (loc) setOsLocale(loc);
       setAppVersion(ver); setSystemMemoryMb(ram); setDefaultGameDir(gdir);
       if (man?.panoramas?.length) setManifest(man);
+      const installed = await listInstalledVanillaVersions(st.settings.gameDir);
+      if (active) setInstalledKeys(installed.map((v) => instanceKey(v, "vanilla")));
       const custom = acc.accounts.filter((a) => a.hasCustomSkin);
       if (custom.length) {
         const rows = await Promise.all(custom.map(async (a) => { const u = await getAccountSkinDataUrl(a.id); return u ? ([a.id, u] as const) : null; }));
@@ -82,6 +90,10 @@ export function App() {
     return () => { active = false; if (saveTimerRef.current !== null) window.clearTimeout(saveTimerRef.current); };
   }, []);
 
+  useEffect(() => {
+    if (!booting) void refreshInstalled();
+  }, [booting, settings.gameDir, refreshInstalled]);
+
   const updateSettings = useCallback((patch: Partial<AppSettings>) => {
     setSettings((prev) => {
       const next = { ...prev, ...patch };
@@ -93,15 +105,6 @@ export function App() {
           saveTimerRef.current = window.setTimeout(() => setSaveStatus("idle"), 1800);
         }
       });
-      return next;
-    });
-  }, []);
-
-  const markInstalled = useCallback((key: string) => {
-    setInstalledKeys((prev) => {
-      if (prev.includes(key)) return prev;
-      const next = [...prev, key];
-      saveSimulatedInstalled(next);
       return next;
     });
   }, []);
@@ -147,7 +150,7 @@ export function App() {
             <AnimatePresence mode="wait">
               <motion.div key={activeRoute} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.22, ease: EASE }} className="h-full w-full">
                 {activeRoute === "play" ? (
-                  <PlayPage messages={messages} selectedVersion={settings.lastVersion} selectedLoader={settings.lastLoader} installedKeys={installedKeys} onVersionChange={(v) => updateSettings({ lastVersion: v })} onLoaderChange={(l: LoaderId) => updateSettings({ lastLoader: l })} onMarkInstalled={markInstalled} />
+                  <PlayPage messages={messages} selectedVersion={settings.lastVersion} selectedLoader={settings.lastLoader} installedKeys={installedKeys} hasActiveAccount={Boolean(activeAccount)} onVersionChange={(v) => updateSettings({ lastVersion: v })} onLoaderChange={(l: LoaderId) => updateSettings({ lastLoader: l })} onRefreshInstalled={() => refreshInstalled()} />
                 ) : activeRoute === "account" ? (
                   <AccountPage messages={messages} store={accountsStore} activeAccount={activeAccount} skinCache={skinCache} appVersion={appVersion} onSelectAccount={handleSelectAccount} onAccountUpdated={handleSkinUpdated} onAccountDeleted={handleDeleted} onCreateAccount={() => setCreateModalOpen(true)} />
                 ) : activeRoute === "settings" ? (

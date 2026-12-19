@@ -1,14 +1,21 @@
 mod accounts;
 mod config;
+mod downloader;
+mod engine;
+mod hash;
+mod java;
+mod launch;
 mod md5;
 mod platform;
 mod system;
+mod vanilla_meta;
 mod versions;
 
 use accounts::{AccountsStore, OfflineIdentity};
 use config::AppSettings;
+use engine::{EngineState, EngineStatusSnapshot};
 use platform::PlatformWindowInfo;
-use tauri::Manager;
+use tauri::{AppHandle, Manager, State};
 use versions::VersionManifestCache;
 
 #[tauri::command] fn get_platform_window_info() -> PlatformWindowInfo { platform::window_info() }
@@ -37,9 +44,33 @@ use versions::VersionManifestCache;
 #[tauri::command] fn delete_account(account_id: String) -> Result<AccountsStore, String> { accounts::delete_account(&account_id) }
 #[tauri::command] fn get_account_skin_data_url(account_id: String) -> Result<Option<String>, String> { accounts::read_account_skin_data_url(&account_id) }
 
+#[tauri::command] fn list_installed_versions(game_dir: Option<String>) -> Result<Vec<String>, String> {
+    engine::list_installed_versions(game_dir)
+}
+#[tauri::command] async fn install_vanilla_version(app: AppHandle, state: State<'_, EngineState>, version_id: String) -> Result<(), String> {
+    let engine = state.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || engine::run_install_vanilla(app, engine, version_id))
+        .await
+        .map_err(|e| format!("Error interno al instalar: {e}"))?
+}
+#[tauri::command] async fn launch_vanilla_version(app: AppHandle, state: State<'_, EngineState>, version_id: String) -> Result<(), String> {
+    let engine = state.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || engine::run_launch_vanilla(app, engine, version_id))
+        .await
+        .map_err(|e| format!("Error interno al iniciar Minecraft: {e}"))?
+}
+#[tauri::command] fn cancel_engine_task(state: State<'_, EngineState>) -> Result<(), String> {
+    state.cancel();
+    Ok(())
+}
+#[tauri::command] fn get_engine_status(state: State<'_, EngineState>) -> EngineStatusSnapshot {
+    state.snapshot()
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .manage(EngineState::new())
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
             if let Some(window) = app.get_webview_window("main") {
@@ -52,7 +83,9 @@ pub fn run() {
             pick_folder, pick_java_file, get_cached_version_manifest, refresh_version_manifest,
             load_settings, save_settings, get_system_locale, get_app_data_dir,
             get_accounts, preview_offline_uuid, create_offline_account, set_active_account,
-            set_account_skin, delete_account, get_account_skin_data_url
+            set_account_skin, delete_account, get_account_skin_data_url,
+            list_installed_versions, install_vanilla_version, launch_vanilla_version,
+            cancel_engine_task, get_engine_status
         ])
         .run(tauri::generate_context!())
         .expect("error al iniciar Opal");
