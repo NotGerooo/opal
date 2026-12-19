@@ -15,7 +15,6 @@ import {
   MagnifyingGlass,
   WarningCircle,
 } from "@phosphor-icons/react";
-import { useSpecularPointer } from "../../hooks/useSpecularPointer";
 
 const EASE_OUT_QUART = [0.22, 1, 0.36, 1] as const;
 
@@ -44,7 +43,7 @@ export interface DropdownProps<T extends string = string> {
   className?: string;
 }
 
-/** Selector desplegable Liquid Glass con lente refractiva, búsqueda y teclado. */
+/** Selector desplegable Liquid Glass sobrio con animación fluida, búsqueda y teclado. */
 export function Dropdown<T extends string = string>({
   label,
   value,
@@ -160,15 +159,14 @@ export function Dropdown<T extends string = string>({
 
   const hasError = Boolean(error);
   const isBlocked = disabled || loading;
-  const triggerSpecular = useSpecularPointer<HTMLButtonElement>(!isBlocked);
 
   const triggerClasses = [
-    "relative flex h-10 w-full items-center justify-between gap-2 overflow-hidden rounded-[var(--radius-control)] px-3 text-left text-[13.5px] transition-[background-color,border-color,opacity] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)]",
+    "flex h-10 w-full min-w-0 items-center justify-between gap-2 rounded-[var(--radius-control)] px-3 text-left text-[13.5px] transition-[background-color,border-color,opacity] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)]",
     hasError
       ? "border border-[var(--state-error-border)] bg-[var(--state-error-bg)]"
-      : "opal-glass-control opal-specular hover:border-[var(--glass-border-strong)] hover:bg-[var(--glass-bg-hover)]",
+      : "opal-glass-control hover:border-[var(--glass-border-strong)] hover:bg-[var(--glass-bg-hover)]",
     open && !hasError ? "!border-[var(--glass-border-strong)] !bg-[var(--glass-bg-active)]" : "",
-    isBlocked ? "opacity-45 cursor-not-allowed" : "cursor-pointer",
+    isBlocked ? "opacity-50 cursor-not-allowed" : "cursor-pointer",
   ]
     .filter(Boolean)
     .join(" ");
@@ -177,11 +175,11 @@ export function Dropdown<T extends string = string>({
     placement === "up" ? "bottom-[calc(100%+6px)]" : "top-[calc(100%+6px)]";
 
   return (
-    <div ref={rootRef} className={`relative flex w-full flex-col gap-1.5 ${className}`}>
+    <div ref={rootRef} className={`relative flex w-full min-w-0 flex-col gap-1.5 ${className}`}>
       {label ? (
         <label
           htmlFor={controlId}
-          className="text-[12.5px] font-medium text-[var(--text-secondary)]"
+          className="truncate text-[12.5px] leading-tight font-medium text-[var(--text-secondary)]"
         >
           {label}
         </label>
@@ -197,11 +195,9 @@ export function Dropdown<T extends string = string>({
         aria-invalid={hasError || undefined}
         onClick={() => setOpen((prev) => !prev)}
         onKeyDown={handleKeyDown}
-        onPointerMove={triggerSpecular.onPointerMove}
-        onPointerLeave={triggerSpecular.onPointerLeave}
         className={triggerClasses}
       >
-        <span className="relative z-10 flex min-w-0 items-center gap-2">
+        <span className="flex min-w-0 items-center gap-2">
           {selected?.accentColor ? (
             <span
               className="h-2 w-2 shrink-0 rounded-full"
@@ -224,13 +220,13 @@ export function Dropdown<T extends string = string>({
           <CircleNotch
             size={14}
             weight="regular"
-            className="relative z-10 shrink-0 animate-spin text-[var(--text-muted)]"
+            className="shrink-0 animate-spin text-[var(--text-muted)]"
           />
         ) : (
           <CaretDown
             size={14}
             weight="regular"
-            className={`relative z-10 shrink-0 text-[var(--text-muted)] transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] ${open ? "rotate-180" : ""}`}
+            className={`shrink-0 text-[var(--text-muted)] transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] ${open ? "rotate-180" : ""}`}
           />
         )}
       </button>
@@ -238,10 +234,10 @@ export function Dropdown<T extends string = string>({
       <AnimatePresence>
         {open ? (
           <motion.div
-            initial={{ opacity: 0, y: placement === "up" ? 6 : -6, scale: 0.98 }}
+            initial={{ opacity: 0, y: placement === "up" ? 6 : -6, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: placement === "up" ? 4 : -4, scale: 0.985 }}
-            transition={{ duration: 0.18, ease: EASE_OUT_QUART }}
+            transition={{ duration: 0.16, ease: EASE_OUT_QUART }}
             className={`opal-glass-elevated absolute left-0 right-0 z-40 overflow-hidden rounded-[var(--radius-dropdown)] p-1.5 ${menuPosition}`}
           >
             {searchable ? (
@@ -261,7 +257,7 @@ export function Dropdown<T extends string = string>({
                   }}
                   onKeyDown={handleKeyDown}
                   placeholder={searchPlaceholder}
-                  className="w-full bg-transparent text-[12.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus-visible:outline-none"
+                  className="min-w-0 flex-1 bg-transparent text-[12.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus-visible:outline-none"
                 />
               </div>
             ) : null}
@@ -339,8 +335,8 @@ export function Dropdown<T extends string = string>({
       </AnimatePresence>
 
       {hasError ? (
-        <p className="flex items-center gap-1.5 text-[12px] text-[var(--state-error)]">
-          <WarningCircle size={13} weight="regular" className="shrink-0" />
+        <p className="flex items-start gap-1.5 text-[12px] leading-snug text-[var(--state-error)]">
+          <WarningCircle size={13} weight="regular" className="mt-0.5 shrink-0" />
           <span>{error}</span>
         </p>
       ) : null}

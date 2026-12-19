@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import {
   Bell,
   DownloadSimple,
-  Drop,
   GearSix,
   MagnifyingGlass,
   Moon,
@@ -33,18 +32,14 @@ import type { Messages } from "../i18n";
 interface DevShowcaseProps {
   messages: Messages;
   resolvedTheme: ResolvedTheme;
-  refractionEnabled: boolean;
   onToggleTheme: () => void;
-  onToggleRefraction: () => void;
 }
 
-/** Página temporal (solo DEV) para revisar Liquid Glass óptico y estados. */
+/** Página temporal (solo DEV) para revisar componentes y todos sus estados. */
 export function DevShowcase({
   messages,
   resolvedTheme,
-  refractionEnabled,
   onToggleTheme,
-  onToggleRefraction,
 }: DevShowcaseProps) {
   const [name, setName] = useState("");
   const [selectedLoader, setSelectedLoader] = useState<LoaderId | null>("fabric");
@@ -78,8 +73,8 @@ export function DevShowcase({
   );
 
   return (
-    <div className="opal-scroll h-full w-full overflow-y-auto px-8 py-7">
-      <div className="mx-auto flex w-full max-w-[880px] flex-col gap-10 pb-12">
+    <div className="opal-scroll h-full w-full overflow-y-auto px-8 pb-10 pt-14">
+      <div className="mx-auto flex w-full max-w-[860px] flex-col gap-9">
         {/* Encabezado */}
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--divider-color)] pb-5">
           <div className="flex flex-col gap-1">
@@ -99,82 +94,26 @@ export function DevShowcase({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={<Drop size={14} weight={refractionEnabled ? "fill" : "regular"} />}
-              onClick={onToggleRefraction}
-            >
-              {refractionEnabled
-                ? messages.showcase.labels.refractionOn
-                : messages.showcase.labels.refractionOff}
-            </Button>
-
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={
-                resolvedTheme === "dark" ? (
-                  <Sun size={14} weight="regular" />
-                ) : (
-                  <Moon size={14} weight="regular" />
-                )
-              }
-              onClick={onToggleTheme}
-            >
-              {resolvedTheme === "dark"
-                ? messages.showcase.labels.themeLight
-                : messages.showcase.labels.themeDark}
-            </Button>
-          </div>
+          <Button
+            variant="secondary"
+            size="sm"
+            leftIcon={
+              resolvedTheme === "dark" ? (
+                <Sun size={14} weight="regular" />
+              ) : (
+                <Moon size={14} weight="regular" />
+              )
+            }
+            onClick={onToggleTheme}
+          >
+            {resolvedTheme === "dark"
+              ? messages.showcase.labels.themeLight
+              : messages.showcase.labels.themeDark}
+          </Button>
         </div>
 
-        {/* 0. Lentes ópticas directas sobre el panorama */}
-        <section className="flex flex-col gap-3">
-          <h2 className="font-display text-[15px] font-medium text-[var(--text-primary)]">
-            {messages.showcase.sections.refraction}
-          </h2>
-          <p className="text-[12.5px] text-[var(--text-muted)]">
-            {messages.showcase.labels.refractionHint}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <GlassSurface
-              interactive
-              className="flex h-12 items-center gap-2.5 rounded-full px-5 text-[13.5px] font-medium text-[var(--text-primary)]"
-            >
-              <Drop size={15} weight="regular" />
-              <span>{messages.showcase.labels.lensPill}</span>
-            </GlassSurface>
-
-            <Button
-              variant="secondary"
-              size="lg"
-              leftIcon={<Play size={14} weight="fill" />}
-            >
-              {messages.showcase.labels.secondary}
-            </Button>
-
-            <IconButton
-              variant="secondary"
-              size="lg"
-              aria-label={messages.showcase.labels.secondary}
-              icon={<Bell size={17} weight="regular" />}
-            />
-
-            <Button
-              variant="primary"
-              size="lg"
-              leftIcon={<Play size={14} weight="fill" />}
-            >
-              {messages.showcase.labels.primary}
-            </Button>
-          </div>
-        </section>
-
         {/* 1. Paleta de loaders */}
-        <section className="flex flex-col gap-3.5 border-t border-[var(--divider-color)] pt-7">
+        <section className="flex flex-col gap-3.5">
           <h2 className="font-display text-[15px] font-medium text-[var(--text-primary)]">
             {messages.showcase.sections.palette}
           </h2>
@@ -292,7 +231,7 @@ export function DevShowcase({
           <h2 className="font-display text-[15px] font-medium text-[var(--text-primary)]">
             {messages.showcase.sections.inputs}
           </h2>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-5 gap-y-4 md:grid-cols-2">
             <TextField
               label={messages.showcase.labels.playerName}
               placeholder={messages.showcase.labels.playerNamePlaceholder}
@@ -309,6 +248,7 @@ export function DevShowcase({
             <TextField
               label={messages.showcase.labels.loadingState}
               defaultValue="NotGerooo"
+              readOnly
               loading
             />
             <TextField
@@ -324,7 +264,7 @@ export function DevShowcase({
           <h2 className="font-display text-[15px] font-medium text-[var(--text-primary)]">
             {messages.showcase.sections.dropdowns}
           </h2>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-5 gap-y-4 md:grid-cols-2">
             <Dropdown
               label={messages.showcase.labels.loaderSelect}
               value={selectedLoader}

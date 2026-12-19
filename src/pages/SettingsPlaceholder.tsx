@@ -65,7 +65,7 @@ export function SettingsPlaceholder({
   ];
 
   return (
-    <div className="opal-scroll flex h-full w-full justify-center overflow-y-auto px-8 py-8">
+    <div className="opal-scroll flex h-full w-full justify-center overflow-y-auto px-8 pb-8 pt-14">
       <div className="flex w-full max-w-[640px] flex-col gap-6 pb-8">
         <div className="flex items-end justify-between gap-4">
           <div className="flex flex-col gap-1">

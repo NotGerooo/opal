@@ -1,5 +1,4 @@
 import type { HTMLAttributes, ReactNode } from "react";
-import { useSpecularPointer } from "../../hooks/useSpecularPointer";
 
 export type GlassVariant = "subtle" | "default" | "elevated";
 
@@ -18,7 +17,7 @@ const VARIANT_CLASSES: Record<GlassVariant, string> = {
   elevated: "opal-glass-elevated",
 };
 
-/** Superficie Liquid Glass con doble rim light, refracción y micro-reflejo óptico. */
+/** Superficie Liquid Glass sobria con rim light de 1px y estados completos. */
 export function GlassSurface({
   variant = "default",
   interactive = false,
@@ -26,21 +25,12 @@ export function GlassSurface({
   disabled = false,
   loading = false,
   className = "",
-  onPointerMove,
-  onPointerLeave,
   children,
   ...props
 }: GlassSurfaceProps) {
-  const specular = useSpecularPointer<HTMLDivElement>(
-    !disabled,
-    onPointerMove,
-    onPointerLeave,
-  );
-
   const stateClasses = [
     "relative",
     VARIANT_CLASSES[variant],
-    !disabled ? "opal-specular" : "",
     "rounded-[var(--radius-surface)] transition-[background-color,border-color,opacity,transform] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)]",
     interactive && !disabled
       ? "hover:border-[var(--glass-border-strong)] hover:bg-[var(--glass-bg-hover)] active:scale-[0.992]"
@@ -60,8 +50,6 @@ export function GlassSurface({
       className={stateClasses}
       aria-busy={loading || undefined}
       aria-disabled={disabled || undefined}
-      onPointerMove={specular.onPointerMove}
-      onPointerLeave={specular.onPointerLeave}
       {...props}
     >
       {children}
