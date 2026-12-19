@@ -1,15 +1,22 @@
 {
+  "rotationIntervalMs": 24000,
   "panoramas": [
     {
       "id": "horizon-slate",
-      "label": "Basalto y niebla",
-      "file": "/panoramas/horizon-slate.png",
+      "labelKey": "horizonSlate",
+      "file": "/panoramas/horizon-slate.svg",
+      "theme": "dark"
+    },
+    {
+      "id": "horizon-obsidian",
+      "labelKey": "horizonObsidian",
+      "file": "/panoramas/horizon-obsidian.svg",
       "theme": "dark"
     },
     {
       "id": "horizon-limestone",
-      "label": "Caliza y alba",
-      "file": "/panoramas/horizon-limestone.png",
+      "labelKey": "horizonLimestone",
+      "file": "/panoramas/horizon-limestone.svg",
       "theme": "light"
     }
   ]

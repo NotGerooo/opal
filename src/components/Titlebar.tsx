@@ -85,19 +85,19 @@ export function Titlebar({
   }
 
   const controlClass =
-    "flex h-7 w-9 items-center justify-center rounded-[8px] text-[var(--text-secondary)] transition-colors duration-[180ms] hover:bg-[var(--glass-bg-hover)] hover:text-[var(--text-primary)] active:bg-[var(--glass-bg-active)] disabled:opacity-40";
+    "flex h-7 w-9 items-center justify-center rounded-[var(--radius-item)] text-[var(--text-secondary)] transition-colors duration-[var(--duration-fast)] hover:bg-[var(--glass-bg-hover)] hover:text-[var(--text-primary)] active:bg-[var(--glass-bg-active)] disabled:opacity-40 cursor-pointer";
 
   return (
     <header
-      className="relative z-20 flex h-[var(--titlebar-height)] shrink-0 items-center justify-between px-3"
+      className="relative z-30 flex h-[var(--titlebar-height)] shrink-0 items-center justify-between border-b border-[var(--divider-color)] px-3"
       onDoubleClick={handleToggleMaximize}
     >
       <div
         data-tauri-drag-region
         className="flex flex-1 items-center gap-2 py-2 pr-4"
       >
-        <OpalMark className="h-[15px] w-[15px] text-[var(--text-primary)] pointer-events-none" />
-        <span className="font-display text-[13px] font-medium tracking-[-0.01em] text-[var(--text-primary)] pointer-events-none">
+        <OpalMark className="pointer-events-none h-[15px] w-[15px] text-[var(--text-primary)]" />
+        <span className="font-display pointer-events-none text-[13px] font-medium tracking-[-0.01em] text-[var(--text-primary)]">
           {messages.appName}
         </span>
       </div>
@@ -139,7 +139,7 @@ export function Titlebar({
           disabled={busy}
           aria-label={messages.window.close}
           title={messages.window.close}
-          className="flex h-7 w-9 items-center justify-center rounded-[8px] text-[var(--text-secondary)] transition-colors duration-[180ms] hover:bg-[var(--control-hover-close)] hover:text-white active:opacity-85 disabled:opacity-40"
+          className="flex h-7 w-9 cursor-pointer items-center justify-center rounded-[var(--radius-item)] text-[var(--text-secondary)] transition-colors duration-[var(--duration-fast)] hover:bg-[var(--control-hover-close)] hover:text-white active:opacity-85 disabled:opacity-40"
         >
           <X size={14} weight="regular" />
         </button>

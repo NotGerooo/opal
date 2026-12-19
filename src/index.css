@@ -7,6 +7,34 @@
 @import "@fontsource/hanken-grotesk/latin-600.css";
 @import "./styles/tokens.css";
 
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+
+  --color-opal-solid: var(--bg-solid);
+  --color-opal-text: var(--text-primary);
+  --color-opal-secondary: var(--text-secondary);
+  --color-opal-muted: var(--text-muted);
+  --color-opal-accent: var(--accent);
+  --color-opal-error: var(--state-error);
+  --color-opal-success: var(--state-success);
+  --color-opal-warning: var(--state-warning);
+
+  --color-loader-vanilla: var(--loader-vanilla);
+  --color-loader-fabric: var(--loader-fabric);
+  --color-loader-forge: var(--loader-forge);
+  --color-loader-neoforge: var(--loader-neoforge);
+  --color-loader-quilt: var(--loader-quilt);
+
+  --radius-window: var(--radius-window);
+  --radius-modal: var(--radius-modal);
+  --radius-surface: var(--radius-surface);
+  --radius-dropdown: var(--radius-dropdown);
+  --radius-control: var(--radius-control);
+  --radius-item: var(--radius-item);
+  --radius-tooltip: var(--radius-tooltip);
+}
+
 @layer base {
   html,
   body,
@@ -25,8 +53,16 @@
   }
 
   button,
-  input {
+  input,
+  textarea,
+  select {
     font: inherit;
+    color: inherit;
+  }
+
+  input,
+  textarea {
+    user-select: text;
   }
 
   :focus-visible {
@@ -39,7 +75,17 @@
   font-family: var(--font-display);
 }
 
-/* Superficie Liquid Glass */
+/* Superficies Liquid Glass */
+.opal-glass-subtle {
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(var(--blur-subtle)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--blur-subtle)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--glass-shadow-sm);
+}
+
 .opal-glass {
   background: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
@@ -50,22 +96,77 @@
     var(--glass-shadow);
 }
 
-/* Movimiento lento del panorama de fondo */
+.opal-glass-elevated {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(var(--blur-elevated)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--blur-elevated)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border-strong);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--glass-shadow-lg);
+}
+
+.opal-sidebar-surface {
+  background: var(--sidebar-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border-right: 1px solid var(--divider-color);
+}
+
+/* Scrollbar discreta */
+.opal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-border-strong) transparent;
+}
+
+.opal-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.opal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.opal-scroll::-webkit-scrollbar-thumb {
+  background: var(--glass-border-strong);
+  border-radius: var(--radius-pill);
+}
+
+.opal-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Deriva lenta del panorama */
 @keyframes opal-drift {
   0% {
-    transform: scale(1.06) translate3d(-1.4%, -0.5%, 0);
+    transform: scale(1.06) translate3d(-1.2%, -0.4%, 0);
   }
   50% {
-    transform: scale(1.09) translate3d(1.4%, 0.6%, 0);
+    transform: scale(1.09) translate3d(1.2%, 0.5%, 0);
   }
   100% {
-    transform: scale(1.06) translate3d(-1.4%, -0.5%, 0);
+    transform: scale(1.06) translate3d(-1.2%, -0.4%, 0);
   }
 }
 
 .opal-panorama-drift {
-  animation: opal-drift 42s ease-in-out infinite;
+  animation: opal-drift 48s ease-in-out infinite;
   will-change: transform;
+}
+
+/* Barra de progreso indeterminada (sólida, sin degradados) */
+@keyframes opal-progress-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+.opal-progress-indeterminate {
+  animation: opal-progress-sweep 1.35s var(--ease-out-quart) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -73,34 +174,10 @@
     animation: none;
     transform: scale(1.02);
   }
-}
 
-/* Control deslizante sobrio */
-.opal-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 4px;
-  border-radius: var(--radius-pill);
-  background: var(--control-track);
-  cursor: pointer;
-}
-
-.opal-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: var(--radius-pill);
-  background: var(--text-primary);
-  border: 1px solid var(--glass-border-strong);
-  transition: transform var(--duration-fast) var(--ease-out-quart);
-}
-
-.opal-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-}
-
-.opal-slider::-webkit-slider-thumb:active {
-  transform: scale(0.96);
+  .opal-progress-indeterminate {
+    animation: none;
+    width: 40%;
+    transform: translateX(75%);
+  }
 }
