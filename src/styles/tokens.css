@@ -18,10 +18,10 @@
 
   /* Radios por jerarquía */
   --radius-window: 16px;
-  --radius-modal: 16px;
-  --radius-surface: 14px;
-  --radius-dropdown: 12px;
-  --radius-control: 10px;
+  --radius-modal: 18px;
+  --radius-surface: 16px;
+  --radius-dropdown: 14px;
+  --radius-control: 11px;
   --radius-item: 8px;
   --radius-tooltip: 8px;
   --radius-pill: 9999px;
@@ -30,12 +30,15 @@
   --titlebar-height: 40px;
   --sidebar-width: 68px;
 
-  /* Desenfoque y saturación de vidrio */
-  --blur-subtle: 12px;
-  --blur-surface: 22px;
-  --blur-elevated: 32px;
+  /* Calibración óptica Liquid Glass (escala con el deslizador de Ajustes) */
   --glass-blur: 22px;
-  --glass-saturate: 128%;
+  --blur-subtle: calc(var(--glass-blur) * 0.34);
+  --blur-control: calc(var(--glass-blur) * 0.42);
+  --blur-surface: calc(var(--glass-blur) * 0.54);
+  --blur-elevated: calc(var(--glass-blur) * 0.72);
+  --glass-saturate: 185%;
+  --glass-brightness: 1.06;
+  --glass-contrast: 1.04;
 
   /* Curvas y duraciones de movimiento */
   --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
@@ -55,53 +58,68 @@
   color-scheme: dark;
 
   --bg-solid: #0f1114;
-  --panorama-scrim: rgba(12, 14, 18, 0.42);
-  --overlay-bg: rgba(8, 10, 13, 0.56);
+  --panorama-scrim: rgba(10, 12, 16, 0.22);
+  --overlay-bg: rgba(7, 9, 12, 0.38);
 
-  --window-border: rgba(255, 255, 255, 0.12);
-  --sidebar-bg: rgba(18, 21, 26, 0.46);
+  --window-border: rgba(255, 255, 255, 0.16);
+  --sidebar-bg: rgba(255, 255, 255, 0.045);
 
-  --glass-bg-subtle: rgba(22, 25, 30, 0.40);
-  --glass-bg: rgba(24, 27, 33, 0.58);
-  --glass-bg-elevated: rgba(29, 33, 40, 0.76);
-  --glass-bg-hover: rgba(255, 255, 255, 0.08);
-  --glass-bg-active: rgba(255, 255, 255, 0.13);
+  /* Superficies translúcidas bajas para que el panorama se refracte con nitidez */
+  --glass-bg-subtle: rgba(255, 255, 255, 0.04);
+  --glass-bg: rgba(255, 255, 255, 0.068);
+  --glass-bg-control: rgba(255, 255, 255, 0.085);
+  --glass-bg-elevated: rgba(22, 26, 32, 0.42);
+  --glass-bg-hover: rgba(255, 255, 255, 0.11);
+  --glass-bg-active: rgba(255, 255, 255, 0.16);
 
-  --glass-border: rgba(255, 255, 255, 0.11);
-  --glass-border-strong: rgba(255, 255, 255, 0.22);
-  --glass-highlight: rgba(255, 255, 255, 0.12);
-  --divider-color: rgba(255, 255, 255, 0.09);
+  /* Doble borde especular y caída interna de profundidad */
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-border-strong: rgba(255, 255, 255, 0.30);
+  --rim-top-left: rgba(255, 255, 255, 0.42);
+  --rim-bottom-right: rgba(255, 255, 255, 0.14);
+  --inner-caustic: rgba(255, 255, 255, 0.10);
+  --inner-depth: rgba(0, 0, 0, 0.26);
+  --specular-color: rgba(255, 255, 255, 0.16);
+  --divider-color: rgba(255, 255, 255, 0.11);
 
-  --glass-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.22);
-  --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.30);
-  --glass-shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.44);
+  /* Sombras de vidrio ajustadas */
+  --glass-shadow-sm:
+    0 2px 10px rgba(0, 0, 0, 0.20),
+    0 1px 2px rgba(0, 0, 0, 0.22);
+  --glass-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.20);
+  --glass-shadow-lg:
+    0 20px 44px rgba(0, 0, 0, 0.40),
+    0 4px 12px rgba(0, 0, 0, 0.24);
 
-  --text-primary: #f1f2f4;
-  --text-secondary: rgba(241, 242, 244, 0.74);
-  --text-muted: rgba(241, 242, 244, 0.50);
+  --text-primary: #f5f6f8;
+  --text-secondary: rgba(245, 246, 248, 0.78);
+  --text-muted: rgba(245, 246, 248, 0.54);
   --text-inverse: #111317;
 
-  --accent: #f1f2f4;
+  --accent: #f2f3f5;
   --accent-hover: #ffffff;
-  --accent-active: #d9dce2;
+  --accent-active: #dfe2e8;
   --accent-contrast: #111317;
-  --focus-ring: rgba(241, 242, 244, 0.65);
+  --accent-rim: rgba(255, 255, 255, 0.85);
+  --focus-ring: rgba(245, 246, 248, 0.72);
 
-  --control-bg: rgba(255, 255, 255, 0.05);
-  --control-bg-hover: rgba(255, 255, 255, 0.09);
-  --control-track: rgba(255, 255, 255, 0.18);
-  --control-fill: #f1f2f4;
+  --control-bg: rgba(255, 255, 255, 0.065);
+  --control-bg-hover: rgba(255, 255, 255, 0.115);
+  --control-track: rgba(255, 255, 255, 0.22);
+  --control-fill: #f5f6f8;
 
-  --tooltip-bg: rgba(20, 23, 28, 0.92);
-  --tooltip-border: rgba(255, 255, 255, 0.16);
+  --tooltip-bg: rgba(18, 21, 27, 0.76);
+  --tooltip-border: rgba(255, 255, 255, 0.24);
 
-  --state-error: #e37b73;
-  --state-error-bg: rgba(227, 123, 115, 0.12);
-  --state-error-border: rgba(227, 123, 115, 0.48);
-  --state-success: #87b89a;
-  --state-warning: #d8ae6e;
+  --state-error: #e8847c;
+  --state-error-bg: rgba(232, 132, 124, 0.14);
+  --state-error-border: rgba(232, 132, 124, 0.52);
+  --state-success: #8cc4a2;
+  --state-warning: #e0b674;
 
-  /* Identidad de loaders (únicos colores de acento del sistema) */
+  /* Identidad de loaders */
   --loader-vanilla: #e7decb;
   --loader-vanilla-ink: #e7decb;
   --loader-fabric: #c9a87c;
@@ -115,51 +133,69 @@
   color-scheme: light;
 
   --bg-solid: #eceae4;
-  --panorama-scrim: rgba(245, 243, 238, 0.36);
-  --overlay-bg: rgba(24, 26, 30, 0.28);
+  --panorama-scrim: rgba(248, 246, 241, 0.14);
+  --overlay-bg: rgba(24, 26, 30, 0.18);
 
-  --window-border: rgba(22, 24, 28, 0.12);
-  --sidebar-bg: rgba(248, 247, 243, 0.50);
+  --glass-saturate: 190%;
+  --glass-brightness: 1.04;
+  --glass-contrast: 1.03;
 
-  --glass-bg-subtle: rgba(251, 250, 247, 0.44);
-  --glass-bg: rgba(250, 249, 246, 0.66);
-  --glass-bg-elevated: rgba(252, 251, 248, 0.84);
-  --glass-bg-hover: rgba(22, 24, 28, 0.06);
+  --window-border: rgba(22, 24, 28, 0.14);
+  --sidebar-bg: rgba(255, 255, 255, 0.24);
+
+  /* Superficies claras transparentes sin velo lechoso */
+  --glass-bg-subtle: rgba(255, 255, 255, 0.18);
+  --glass-bg: rgba(255, 255, 255, 0.28);
+  --glass-bg-control: rgba(255, 255, 255, 0.34);
+  --glass-bg-elevated: rgba(252, 251, 248, 0.56);
+  --glass-bg-hover: rgba(255, 255, 255, 0.44);
   --glass-bg-active: rgba(22, 24, 28, 0.10);
 
-  --glass-border: rgba(22, 24, 28, 0.11);
-  --glass-border-strong: rgba(22, 24, 28, 0.22);
-  --glass-highlight: rgba(255, 255, 255, 0.72);
-  --divider-color: rgba(22, 24, 28, 0.09);
+  /* Doble borde especular blanco + profundidad interna sutil */
+  --glass-border: rgba(255, 255, 255, 0.58);
+  --glass-border-strong: rgba(255, 255, 255, 0.80);
+  --rim-top-left: rgba(255, 255, 255, 0.96);
+  --rim-bottom-right: rgba(255, 255, 255, 0.46);
+  --inner-caustic: rgba(255, 255, 255, 0.44);
+  --inner-depth: rgba(34, 38, 46, 0.11);
+  --specular-color: rgba(255, 255, 255, 0.48);
+  --divider-color: rgba(22, 24, 28, 0.10);
 
-  --glass-shadow-sm: 0 2px 10px rgba(22, 24, 28, 0.06);
-  --glass-shadow: 0 8px 26px rgba(22, 24, 28, 0.09);
-  --glass-shadow-lg: 0 18px 44px rgba(22, 24, 28, 0.14);
+  --glass-shadow-sm:
+    0 2px 8px rgba(22, 24, 28, 0.06),
+    0 0 0 0.5px rgba(22, 24, 28, 0.07);
+  --glass-shadow:
+    0 10px 26px rgba(22, 24, 28, 0.09),
+    0 0 0 0.5px rgba(22, 24, 28, 0.09);
+  --glass-shadow-lg:
+    0 18px 42px rgba(22, 24, 28, 0.14),
+    0 0 0 0.5px rgba(22, 24, 28, 0.10);
 
-  --text-primary: #181a1e;
-  --text-secondary: rgba(24, 26, 30, 0.72);
-  --text-muted: rgba(24, 26, 30, 0.50);
+  --text-primary: #17191d;
+  --text-secondary: rgba(23, 25, 29, 0.74);
+  --text-muted: rgba(23, 25, 29, 0.52);
   --text-inverse: #f7f6f2;
 
   --accent: #181a1e;
-  --accent-hover: #2b2e35;
+  --accent-hover: #292c33;
   --accent-active: #0c0d10;
   --accent-contrast: #f7f6f2;
-  --focus-ring: rgba(24, 26, 30, 0.58);
+  --accent-rim: rgba(255, 255, 255, 0.28);
+  --focus-ring: rgba(23, 25, 29, 0.62);
 
-  --control-bg: rgba(22, 24, 28, 0.045);
-  --control-bg-hover: rgba(22, 24, 28, 0.08);
-  --control-track: rgba(22, 24, 28, 0.16);
+  --control-bg: rgba(255, 255, 255, 0.28);
+  --control-bg-hover: rgba(255, 255, 255, 0.46);
+  --control-track: rgba(22, 24, 28, 0.18);
   --control-fill: #181a1e;
 
-  --tooltip-bg: rgba(26, 28, 33, 0.94);
-  --tooltip-border: rgba(255, 255, 255, 0.14);
+  --tooltip-bg: rgba(24, 26, 31, 0.86);
+  --tooltip-border: rgba(255, 255, 255, 0.20);
 
-  --state-error: #b33b34;
-  --state-error-bg: rgba(179, 59, 52, 0.09);
-  --state-error-border: rgba(179, 59, 52, 0.44);
-  --state-success: #2f724d;
-  --state-warning: #8f621c;
+  --state-error: #ae3730;
+  --state-error-bg: rgba(174, 55, 48, 0.11);
+  --state-error-border: rgba(174, 55, 48, 0.46);
+  --state-success: #2a6d48;
+  --state-warning: #895e1a;
 
   /* Identidad de loaders adaptada a contraste claro */
   --loader-vanilla: #ded2bc;

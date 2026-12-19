@@ -1,13 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-  <rect width="1600" height="900" fill="#ebe8e1"/>
-  <rect y="0" width="1600" height="230" fill="#f2efe9"/>
-  <rect y="230" width="1600" height="175" fill="#e6e2da"/>
-  <rect y="405" width="1600" height="130" fill="#ddd8cf"/>
-  <circle cx="1180" cy="218" r="46" fill="#ffffff" fill-opacity="0.62"/>
-  <path d="M0 532 L210 462 L420 508 L655 426 L905 492 L1145 414 L1385 478 L1600 442 L1600 900 L0 900 Z" fill="#d1cbc0"/>
-  <path d="M0 612 L255 546 L520 588 L765 516 L1020 572 L1275 512 L1505 562 L1600 540 L1600 900 L0 900 Z" fill="#c3bcb0"/>
-  <path d="M0 704 L310 650 L610 682 L890 624 L1170 672 L1440 634 L1600 662 L1600 900 L0 900 Z" fill="#b4aca0"/>
-  <rect y="772" width="1600" height="128" fill="#e4e0d7"/>
-  <rect y="772" width="1600" height="1.5" fill="#7d7568" fill-opacity="0.20"/>
-  <rect y="566" width="1600" height="52" fill="#ffffff" fill-opacity="0.20"/>
+  <rect width="1600" height="900" fill="#ebe7de"/>
+  <rect y="0" width="1600" height="205" fill="#f5f2eb"/>
+  <rect y="205" width="1600" height="165" fill="#e8e3d8"/>
+  <rect y="370" width="1600" height="130" fill="#dbd4c6"/>
+  <line x1="0" y1="205" x2="1600" y2="205" stroke="#7d7261" stroke-opacity="0.18" stroke-width="1.5"/>
+  <line x1="0" y1="370" x2="1600" y2="370" stroke="#7d7261" stroke-opacity="0.20" stroke-width="1.5"/>
+  <line x1="280" y1="0" x2="280" y2="900" stroke="#7d7261" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="680" y1="0" x2="680" y2="900" stroke="#7d7261" stroke-opacity="0.10" stroke-width="1"/>
+  <line x1="1080" y1="0" x2="1080" y2="900" stroke="#7d7261" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="1180" cy="212" r="56" fill="#ffffff" fill-opacity="0.88"/>
+  <circle cx="1180" cy="212" r="78" fill="#ffffff" fill-opacity="0.24"/>
+  <path d="M0 526 L210 438 L420 498 L655 394 L905 478 L1145 382 L1385 462 L1600 422 L1600 900 L0 900 Z" fill="#c9c0b1"/>
+  <path d="M0 526 L210 438 L420 498 L655 394 L905 478 L1145 382 L1385 462 L1600 422" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.8"/>
+  <path d="M0 608 L255 524 L520 578 L765 488 L1020 562 L1275 488 L1505 552 L1600 526 L1600 900 L0 900 Z" fill="#b4aa9a"/>
+  <path d="M0 608 L255 524 L520 578 L765 488 L1020 562 L1275 488 L1505 552 L1600 526" fill="none" stroke="#ffffff" stroke-opacity="0.50" stroke-width="1.4"/>
+  <path d="M0 700 L310 634 L610 676 L890 602 L1170 664 L1440 618 L1600 656 L1600 900 L0 900 Z" fill="#9c9282"/>
+  <rect y="756" width="1600" height="144" fill="#ded9cf"/>
+  <rect y="756" width="1600" height="2" fill="#ffffff" fill-opacity="0.78"/>
+  <rect x="1126" y="776" width="108" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.68"/>
+  <rect x="1148" y="794" width="64" height="2" rx="1" fill="#ffffff" fill-opacity="0.48"/>
 </svg>

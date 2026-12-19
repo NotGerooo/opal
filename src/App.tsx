@@ -16,6 +16,7 @@ import {
   FALLBACK_MANIFEST,
   type PanoramaManifest,
 } from "./components/Backdrop";
+import { LiquidGlassDefs } from "./components/LiquidGlassDefs";
 import { SplashScreen } from "./components/SplashScreen";
 import { PlayPlaceholder } from "./pages/PlayPlaceholder";
 import { AccountPlaceholder } from "./pages/AccountPlaceholder";
@@ -41,10 +42,20 @@ const DevShowcase = import.meta.env.DEV
     )
   : null;
 
+function supportsSvgBackdropFilter(): boolean {
+  if (typeof CSS === "undefined" || typeof CSS.supports !== "function") {
+    return false;
+  }
+  return CSS.supports("backdrop-filter", "url(#opal-lens-surface)");
+}
+
 export function App() {
   const [booting, setBooting] = useState(true);
   const [activeRoute, setActiveRoute] = useState<AppRoute>("play");
   const [isMaximized, setIsMaximized] = useState(false);
+  const [refractionEnabled, setRefractionEnabled] = useState<boolean>(() =>
+    supportsSvgBackdropFilter(),
+  );
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
   const [osLocale, setOsLocale] = useState<string | null>(null);
   const [dataDir, setDataDir] = useState<string | null>(null);
@@ -69,6 +80,10 @@ export function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = resolvedTheme;
   }, [resolvedTheme]);
+
+  useEffect(() => {
+    document.documentElement.dataset.refraction = refractionEnabled ? "on" : "off";
+  }, [refractionEnabled]);
 
   useEffect(() => {
     document.documentElement.lang = resolvedLocale;
@@ -157,6 +172,10 @@ export function App() {
     });
   }, [handleUpdateSettings, resolvedTheme]);
 
+  const handleToggleRefraction = useCallback(() => {
+    setRefractionEnabled((prev) => !prev);
+  }, []);
+
   const shellStyle: CSSProperties = {
     borderRadius: isMaximized ? "0px" : "var(--radius-window)",
     "--glass-blur": `${settings.glassBlur}px`,
@@ -167,6 +186,8 @@ export function App() {
       style={shellStyle}
       className="relative flex h-full w-full flex-col overflow-hidden border border-[var(--window-border)] bg-[var(--bg-solid)] transition-[border-radius,background-color] duration-[var(--duration-normal)] ease-[var(--ease-out-quart)]"
     >
+      <LiquidGlassDefs />
+
       <Backdrop
         mode={settings.backdrop}
         theme={resolvedTheme}
@@ -226,7 +247,9 @@ export function App() {
                   <DevShowcase
                     messages={messages}
                     resolvedTheme={resolvedTheme}
+                    refractionEnabled={refractionEnabled}
                     onToggleTheme={handleToggleShowcaseTheme}
+                    onToggleRefraction={handleToggleRefraction}
                   />
                 </Suspense>
               ) : null}

@@ -108,7 +108,7 @@ export function SettingsPlaceholder({
               </span>
             </div>
 
-            <div className="flex items-center gap-1 rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--control-bg)] p-1">
+            <div className="opal-glass-control flex items-center gap-1 rounded-full p-1">
               {themeOptions.map((opt) => {
                 const active = settings.theme === opt.value;
                 return (
@@ -117,9 +117,9 @@ export function SettingsPlaceholder({
                     type="button"
                     onClick={() => onUpdate({ theme: opt.value })}
                     className={[
-                      "inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-[var(--radius-item)] px-2.5 text-[12.5px] font-medium transition-colors duration-[var(--duration-fast)]",
+                      "inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium transition-colors duration-[var(--duration-fast)]",
                       active
-                        ? "bg-[var(--accent)] text-[var(--accent-contrast)]"
+                        ? "opal-primary-rim bg-[var(--accent)] text-[var(--accent-contrast)]"
                         : "text-[var(--text-secondary)] hover:bg-[var(--glass-bg-hover)] hover:text-[var(--text-primary)]",
                     ].join(" ")}
                   >
@@ -163,7 +163,7 @@ export function SettingsPlaceholder({
               </span>
             </div>
 
-            <div className="flex items-center gap-1 rounded-[var(--radius-control)] border border-[var(--glass-border)] bg-[var(--control-bg)] p-1">
+            <div className="opal-glass-control flex items-center gap-1 rounded-full p-1">
               {backdropOptions.map((opt) => {
                 const active = settings.backdrop === opt.value;
                 return (
@@ -172,9 +172,9 @@ export function SettingsPlaceholder({
                     type="button"
                     onClick={() => onUpdate({ backdrop: opt.value })}
                     className={[
-                      "inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-[var(--radius-item)] px-3 text-[12.5px] font-medium transition-colors duration-[var(--duration-fast)]",
+                      "inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-medium transition-colors duration-[var(--duration-fast)]",
                       active
-                        ? "bg-[var(--accent)] text-[var(--accent-contrast)]"
+                        ? "opal-primary-rim bg-[var(--accent)] text-[var(--accent-contrast)]"
                         : "text-[var(--text-secondary)] hover:bg-[var(--glass-bg-hover)] hover:text-[var(--text-primary)]",
                     ].join(" ")}
                   >

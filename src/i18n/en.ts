@@ -97,9 +97,10 @@ export const en: Messages = {
   showcase: {
     eyebrow: "Dev only",
     title: "Design system",
-    subtitle: "Surfaces, controls and every state in one view.",
+    subtitle: "Optical Liquid Glass surfaces, controls and every state.",
     devBadge: "DEV",
     sections: {
+      refraction: "Direct refraction over panorama",
       palette: "Loaders and tokens",
       surfaces: "Glass surfaces",
       buttons: "Buttons",
@@ -110,6 +111,11 @@ export const en: Messages = {
       typography: "Typography",
     },
     labels: {
+      refractionOn: "SVG refraction on",
+      refractionOff: "CSS fallback",
+      refractionHint:
+        "Hover surfaces for the subtle directional catchlight and toggle between SVG lens and CSS fallback.",
+      lensPill: "Optical lens",
       subtle: "Subtle",
       default: "Default",
       elevated: "Elevated",
@@ -141,7 +147,7 @@ export const en: Messages = {
       progressError: "File verification failed",
       openModal: "Open modal",
       modalTitle: "Confirm action",
-      modalDescription: "Glass dialog with blur and keyboard dismissal.",
+      modalDescription: "Liquid glass dialog with deep optical refraction.",
       modalBody:
         "Press Escape or click outside the dialog to close without saving.",
       tooltipTop: "Top",

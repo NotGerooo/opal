@@ -13,7 +13,7 @@ export interface SwitchProps {
   className?: string;
 }
 
-/** Interruptor táctil con resorte físico suave y estados completos. */
+/** Interruptor Liquid Glass con pista refractiva y perilla esculpida. */
 export function Switch({
   checked,
   onChange,
@@ -59,12 +59,12 @@ export function Switch({
           disabled={isBlocked}
           onClick={() => onChange(!checked)}
           className={[
-            "relative flex h-6 w-10.5 shrink-0 items-center rounded-full border p-0.5 transition-[background-color,border-color,opacity] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)]",
+            "relative flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-[background-color,border-color,opacity,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)]",
             hasError
-              ? "border-[var(--state-error-border)] bg-[var(--state-error-bg)]"
+              ? "border border-[var(--state-error-border)] bg-[var(--state-error-bg)]"
               : checked
-                ? "border-transparent bg-[var(--accent)]"
-                : "border-[var(--glass-border-strong)] bg-[var(--control-bg)] hover:bg-[var(--control-bg-hover)]",
+                ? "opal-primary-rim border border-transparent bg-[var(--accent)]"
+                : "opal-glass-control hover:bg-[var(--glass-bg-hover)]",
             isBlocked ? "opacity-45 cursor-not-allowed" : "cursor-pointer",
           ]
             .filter(Boolean)
@@ -74,7 +74,7 @@ export function Switch({
             layout
             transition={{ type: "spring", stiffness: 520, damping: 36 }}
             className={[
-              "flex h-4.5 w-4.5 items-center justify-center rounded-full",
+              "flex h-4.5 w-4.5 items-center justify-center rounded-full shadow-[var(--glass-shadow-sm)]",
               checked
                 ? "ml-auto bg-[var(--accent-contrast)]"
                 : "ml-0 bg-[var(--text-primary)]",

@@ -75,42 +75,186 @@
   font-family: var(--font-display);
 }
 
-/* Superficies Liquid Glass */
+/* ============================================================================
+   Liquid Glass óptico estilo Apple (fallback CSS + capa SVG de refracción)
+   ============================================================================ */
+
 .opal-glass-subtle {
   background: var(--glass-bg-subtle);
-  backdrop-filter: blur(var(--blur-subtle)) saturate(var(--glass-saturate));
-  -webkit-backdrop-filter: blur(var(--blur-subtle)) saturate(var(--glass-saturate));
+  backdrop-filter:
+    blur(var(--blur-subtle))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
+  -webkit-backdrop-filter:
+    blur(var(--blur-subtle))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
   border: 1px solid var(--glass-border);
   box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
+    inset 1px 1px 0 var(--rim-top-left),
+    inset -1px -1px 0 var(--rim-bottom-right),
+    inset 0 1px 6px var(--inner-caustic),
+    inset 0 -8px 18px var(--inner-depth),
     var(--glass-shadow-sm);
 }
 
 .opal-glass {
   background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter:
+    blur(var(--blur-surface))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
+  -webkit-backdrop-filter:
+    blur(var(--blur-surface))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
   border: 1px solid var(--glass-border);
   box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
+    inset 1px 1px 0 var(--rim-top-left),
+    inset -1px -1px 0 var(--rim-bottom-right),
+    inset 0 2px 10px var(--inner-caustic),
+    inset 0 -10px 22px var(--inner-depth),
     var(--glass-shadow);
+}
+
+.opal-glass-control {
+  background: var(--glass-bg-control);
+  backdrop-filter:
+    blur(var(--blur-control))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
+  -webkit-backdrop-filter:
+    blur(var(--blur-control))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 1px 1px 0 var(--rim-top-left),
+    inset -1px -1px 0 var(--rim-bottom-right),
+    inset 0 1px 5px var(--inner-caustic),
+    inset 0 -6px 14px var(--inner-depth),
+    var(--glass-shadow-sm);
 }
 
 .opal-glass-elevated {
   background: var(--glass-bg-elevated);
-  backdrop-filter: blur(var(--blur-elevated)) saturate(var(--glass-saturate));
-  -webkit-backdrop-filter: blur(var(--blur-elevated)) saturate(var(--glass-saturate));
+  backdrop-filter:
+    blur(var(--blur-elevated))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
+  -webkit-backdrop-filter:
+    blur(var(--blur-elevated))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
   border: 1px solid var(--glass-border-strong);
   box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
+    inset 1px 1px 0 var(--rim-top-left),
+    inset -1px -1px 0 var(--rim-bottom-right),
+    inset 0 2px 12px var(--inner-caustic),
+    inset 0 -14px 26px var(--inner-depth),
     var(--glass-shadow-lg);
 }
 
 .opal-sidebar-surface {
   background: var(--sidebar-bg);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter:
+    blur(var(--blur-surface))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
+  -webkit-backdrop-filter:
+    blur(var(--blur-surface))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
   border-right: 1px solid var(--divider-color);
+  box-shadow:
+    inset -1px 0 0 var(--rim-bottom-right),
+    inset 1px 0 0 var(--rim-top-left),
+    inset -8px 0 20px var(--inner-depth);
+}
+
+/* Botón primario esculpido con rim light especular */
+.opal-primary-rim {
+  box-shadow:
+    inset 0 1px 0 var(--accent-rim),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.14),
+    var(--glass-shadow-sm);
+}
+
+/* Refracción SVG real sobre backdrop cuando está habilitada y soportada */
+[data-refraction="on"] .opal-glass-control {
+  backdrop-filter:
+    url(#opal-lens-control)
+    blur(var(--blur-control))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
+  -webkit-backdrop-filter:
+    url(#opal-lens-control)
+    blur(var(--blur-control))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
+}
+
+[data-refraction="on"] .opal-glass,
+[data-refraction="on"] .opal-sidebar-surface {
+  backdrop-filter:
+    url(#opal-lens-surface)
+    blur(var(--blur-surface))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
+  -webkit-backdrop-filter:
+    url(#opal-lens-surface)
+    blur(var(--blur-surface))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
+}
+
+[data-refraction="on"] .opal-glass-elevated {
+  backdrop-filter:
+    url(#opal-lens-elevated)
+    blur(var(--blur-elevated))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
+  -webkit-backdrop-filter:
+    url(#opal-lens-elevated)
+    blur(var(--blur-elevated))
+    saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness))
+    contrast(var(--glass-contrast));
+}
+
+/* Micro-reflejo óptico monocromo al mover el cursor (invisible en reposo) */
+.opal-specular::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    220px circle at var(--spec-x, 50%) var(--spec-y, 0%),
+    var(--specular-color),
+    transparent 68%
+  );
+  transition: opacity var(--duration-fast) var(--ease-out-quart);
+}
+
+.opal-specular:hover::after {
+  opacity: 1;
 }
 
 /* Scrollbar discreta */
@@ -179,5 +323,9 @@
     animation: none;
     width: 40%;
     transform: translateX(75%);
+  }
+
+  .opal-specular::after {
+    display: none;
   }
 }

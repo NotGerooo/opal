@@ -1,14 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-  <rect width="1600" height="900" fill="#141312"/>
-  <rect y="0" width="1600" height="240" fill="#191716"/>
-  <rect y="240" width="1600" height="160" fill="#201d1b"/>
-  <rect y="400" width="1600" height="140" fill="#272320"/>
-  <circle cx="380" cy="245" r="52" fill="#d9cab8" fill-opacity="0.12"/>
-  <circle cx="380" cy="245" r="26" fill="#d9cab8" fill-opacity="0.24"/>
-  <path d="M0 530 H240 L310 475 H540 L605 512 H915 L990 442 H1265 L1335 495 H1600 V900 H0 Z" fill="#2f2a26"/>
-  <path d="M0 605 H190 L265 552 H620 L700 598 H1015 L1100 540 H1390 L1465 588 H1600 V900 H0 Z" fill="#231f1c"/>
-  <path d="M0 692 H340 L420 652 H780 L870 688 H1230 L1320 644 H1600 V900 H0 Z" fill="#181513"/>
-  <rect y="772" width="1600" height="128" fill="#12100f"/>
-  <rect y="772" width="1600" height="1.5" fill="#d9cab8" fill-opacity="0.11"/>
-  <rect y="582" width="1600" height="44" fill="#d9cab8" fill-opacity="0.035"/>
+  <rect width="1600" height="900" fill="#131110"/>
+  <rect y="0" width="1600" height="200" fill="#1a1715"/>
+  <rect y="200" width="1600" height="155" fill="#231f1c"/>
+  <rect y="355" width="1600" height="135" fill="#2d2722"/>
+  <line x1="0" y1="200" x2="1600" y2="200" stroke="#e0cbb2" stroke-opacity="0.16" stroke-width="1.5"/>
+  <line x1="0" y1="355" x2="1600" y2="355" stroke="#e0cbb2" stroke-opacity="0.18" stroke-width="1.5"/>
+  <line x1="320" y1="0" x2="320" y2="900" stroke="#e0cbb2" stroke-opacity="0.06" stroke-width="1"/>
+  <line x1="720" y1="0" x2="720" y2="900" stroke="#e0cbb2" stroke-opacity="0.07" stroke-width="1"/>
+  <line x1="1120" y1="0" x2="1120" y2="900" stroke="#e0cbb2" stroke-opacity="0.06" stroke-width="1"/>
+  <circle cx="380" cy="228" r="64" fill="#e5d3bc" fill-opacity="0.16"/>
+  <circle cx="380" cy="228" r="34" fill="#e8d8c4" fill-opacity="0.40"/>
+  <path d="M0 518 H235 L305 446 H540 L605 498 H915 L990 408 H1265 L1335 478 H1600 V900 H0 Z" fill="#3a312a"/>
+  <path d="M0 518 H235 L305 446 H540 L605 498 H915 L990 408 H1265 L1335 478 H1600" fill="none" stroke="#e6d3bd" stroke-opacity="0.28" stroke-width="1.5"/>
+  <path d="M0 604 H185 L260 532 H620 L700 590 H1015 L1100 516 H1390 L1465 578 H1600 V900 H0 Z" fill="#29231e"/>
+  <path d="M0 604 H185 L260 532 H620 L700 590 H1015 L1100 516 H1390 L1465 578 H1600" fill="none" stroke="#d5bfa5" stroke-opacity="0.20" stroke-width="1.2"/>
+  <path d="M0 692 H340 L420 638 H780 L870 684 H1230 L1320 628 H1600 V900 H0 Z" fill="#181513"/>
+  <rect y="758" width="1600" height="142" fill="#110f0d"/>
+  <rect y="758" width="1600" height="2" fill="#e0cbb2" fill-opacity="0.24"/>
+  <rect x="330" y="778" width="102" height="3" rx="1.5" fill="#e8d8c4" fill-opacity="0.28"/>
+  <rect x="352" y="796" width="58" height="2" rx="1" fill="#e8d8c4" fill-opacity="0.18"/>
 </svg>

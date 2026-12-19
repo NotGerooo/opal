@@ -1,16 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-  <rect width="1600" height="900" fill="#14181f"/>
-  <rect y="0" width="1600" height="220" fill="#171c24"/>
-  <rect y="220" width="1600" height="170" fill="#1b212b"/>
-  <rect y="390" width="1600" height="140" fill="#202733"/>
-  <circle cx="1220" cy="210" r="34" fill="#d8dde6" fill-opacity="0.78"/>
-  <circle cx="1234" cy="200" r="30" fill="#171c24"/>
-  <path d="M0 545 L180 465 L350 510 L570 420 L790 485 L1030 398 L1280 472 L1470 432 L1600 475 L1600 900 L0 900 Z" fill="#262f3d"/>
-  <path d="M0 615 L230 540 L460 582 L690 502 L940 562 L1185 496 L1420 555 L1600 528 L1600 900 L0 900 Z" fill="#1d2430"/>
-  <path d="M0 700 L290 648 L560 680 L840 616 L1120 668 L1390 626 L1600 660 L1600 900 L0 900 Z" fill="#151a22"/>
-  <rect y="758" width="1600" height="142" fill="#10141b"/>
-  <rect y="758" width="1600" height="1.5" fill="#9fb0c8" fill-opacity="0.14"/>
-  <rect x="1170" y="776" width="96" height="2" rx="1" fill="#d8dde6" fill-opacity="0.16"/>
-  <rect x="1192" y="790" width="54" height="2" rx="1" fill="#d8dde6" fill-opacity="0.10"/>
-  <rect x="0" y="560" width="1600" height="58" fill="#8fa0b8" fill-opacity="0.04"/>
+  <rect width="1600" height="900" fill="#11161f"/>
+  <rect y="0" width="1600" height="190" fill="#161d29"/>
+  <rect y="190" width="1600" height="150" fill="#1c2635"/>
+  <rect y="340" width="1600" height="130" fill="#233043"/>
+  <rect y="470" width="1600" height="95" fill="#2a3950"/>
+  <!-- Líneas arquitectónicas finas para hacer evidente la refracción óptica -->
+  <line x1="0" y1="190" x2="1600" y2="190" stroke="#9ab0cf" stroke-opacity="0.16" stroke-width="1.5"/>
+  <line x1="0" y1="340" x2="1600" y2="340" stroke="#9ab0cf" stroke-opacity="0.18" stroke-width="1.5"/>
+  <line x1="0" y1="470" x2="1600" y2="470" stroke="#b6c8e0" stroke-opacity="0.22" stroke-width="1.5"/>
+  <line x1="260" y1="0" x2="260" y2="900" stroke="#9ab0cf" stroke-opacity="0.06" stroke-width="1"/>
+  <line x1="560" y1="0" x2="560" y2="900" stroke="#9ab0cf" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="880" y1="0" x2="880" y2="900" stroke="#9ab0cf" stroke-opacity="0.06" stroke-width="1"/>
+  <line x1="1200" y1="0" x2="1200" y2="900" stroke="#9ab0cf" stroke-opacity="0.08" stroke-width="1"/>
+  <!-- Arco lunar sutil -->
+  <circle cx="1220" cy="205" r="46" fill="#dce4f0" fill-opacity="0.88"/>
+  <circle cx="1238" cy="193" r="41" fill="#161d29"/>
+  <!-- Siluetas de relieve plano con aristas definidas -->
+  <path d="M0 535 L180 438 L355 496 L565 385 L790 468 L1035 362 L1275 452 L1470 398 L1600 452 L1600 900 L0 900 Z" fill="#32425a"/>
+  <path d="M0 535 L180 438 L355 496 L565 385 L790 468 L1035 362 L1275 452 L1470 398 L1600 452" fill="none" stroke="#c3d4ec" stroke-opacity="0.28" stroke-width="1.5"/>
+  <path d="M0 612 L225 516 L465 574 L695 478 L940 554 L1185 466 L1420 538 L1600 502 L1600 900 L0 900 Z" fill="#212c3e"/>
+  <path d="M0 612 L225 516 L465 574 L695 478 L940 554 L1185 466 L1420 538 L1600 502" fill="none" stroke="#9fb4d1" stroke-opacity="0.22" stroke-width="1.2"/>
+  <path d="M0 696 L290 628 L565 670 L840 594 L1120 656 L1390 604 L1600 648 L1600 900 L0 900 Z" fill="#151c27"/>
+  <!-- Horizonte y reflejos planos -->
+  <rect y="748" width="1600" height="152" fill="#0e131b"/>
+  <rect y="748" width="1600" height="2" fill="#c7d6ec" fill-opacity="0.28"/>
+  <rect x="1158" y="768" width="124" height="3" rx="1.5" fill="#dce4f0" fill-opacity="0.32"/>
+  <rect x="1182" y="786" width="76" height="2.5" rx="1.2" fill="#dce4f0" fill-opacity="0.22"/>
+  <rect x="1202" y="803" width="38" height="2" rx="1" fill="#dce4f0" fill-opacity="0.14"/>
+  <rect x="140" y="692" width="180" height="1.5" fill="#c7d6ec" fill-opacity="0.16"/>
+  <rect x="520" y="716" width="240" height="1.5" fill="#c7d6ec" fill-opacity="0.14"/>
 </svg>

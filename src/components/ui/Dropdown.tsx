@@ -15,6 +15,7 @@ import {
   MagnifyingGlass,
   WarningCircle,
 } from "@phosphor-icons/react";
+import { useSpecularPointer } from "../../hooks/useSpecularPointer";
 
 const EASE_OUT_QUART = [0.22, 1, 0.36, 1] as const;
 
@@ -43,7 +44,7 @@ export interface DropdownProps<T extends string = string> {
   className?: string;
 }
 
-/** Selector desplegable Liquid Glass con animación fluida, búsqueda y teclado. */
+/** Selector desplegable Liquid Glass con lente refractiva, búsqueda y teclado. */
 export function Dropdown<T extends string = string>({
   label,
   value,
@@ -159,13 +160,14 @@ export function Dropdown<T extends string = string>({
 
   const hasError = Boolean(error);
   const isBlocked = disabled || loading;
+  const triggerSpecular = useSpecularPointer<HTMLButtonElement>(!isBlocked);
 
   const triggerClasses = [
-    "flex h-10 w-full items-center justify-between gap-2 rounded-[var(--radius-control)] border px-3 text-left text-[13.5px] transition-[background-color,border-color,opacity] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)]",
+    "relative flex h-10 w-full items-center justify-between gap-2 overflow-hidden rounded-[var(--radius-control)] px-3 text-left text-[13.5px] transition-[background-color,border-color,opacity] duration-[var(--duration-fast)] ease-[var(--ease-out-quart)]",
     hasError
-      ? "border-[var(--state-error-border)] bg-[var(--state-error-bg)]"
-      : "border-[var(--glass-border)] bg-[var(--control-bg)] hover:border-[var(--glass-border-strong)] hover:bg-[var(--control-bg-hover)]",
-    open && !hasError ? "!border-[var(--glass-border-strong)] !bg-[var(--glass-bg-elevated)]" : "",
+      ? "border border-[var(--state-error-border)] bg-[var(--state-error-bg)]"
+      : "opal-glass-control opal-specular hover:border-[var(--glass-border-strong)] hover:bg-[var(--glass-bg-hover)]",
+    open && !hasError ? "!border-[var(--glass-border-strong)] !bg-[var(--glass-bg-active)]" : "",
     isBlocked ? "opacity-45 cursor-not-allowed" : "cursor-pointer",
   ]
     .filter(Boolean)
@@ -195,9 +197,11 @@ export function Dropdown<T extends string = string>({
         aria-invalid={hasError || undefined}
         onClick={() => setOpen((prev) => !prev)}
         onKeyDown={handleKeyDown}
+        onPointerMove={triggerSpecular.onPointerMove}
+        onPointerLeave={triggerSpecular.onPointerLeave}
         className={triggerClasses}
       >
-        <span className="flex min-w-0 items-center gap-2">
+        <span className="relative z-10 flex min-w-0 items-center gap-2">
           {selected?.accentColor ? (
             <span
               className="h-2 w-2 shrink-0 rounded-full"
@@ -220,13 +224,13 @@ export function Dropdown<T extends string = string>({
           <CircleNotch
             size={14}
             weight="regular"
-            className="shrink-0 animate-spin text-[var(--text-muted)]"
+            className="relative z-10 shrink-0 animate-spin text-[var(--text-muted)]"
           />
         ) : (
           <CaretDown
             size={14}
             weight="regular"
-            className={`shrink-0 text-[var(--text-muted)] transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] ${open ? "rotate-180" : ""}`}
+            className={`relative z-10 shrink-0 text-[var(--text-muted)] transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out-quart)] ${open ? "rotate-180" : ""}`}
           />
         )}
       </button>
@@ -241,7 +245,7 @@ export function Dropdown<T extends string = string>({
             className={`opal-glass-elevated absolute left-0 right-0 z-40 overflow-hidden rounded-[var(--radius-dropdown)] p-1.5 ${menuPosition}`}
           >
             {searchable ? (
-              <div className="mb-1.5 flex items-center gap-2 rounded-[var(--radius-item)] border border-[var(--glass-border)] bg-[var(--control-bg)] px-2.5 h-8.5">
+              <div className="mb-1.5 flex h-8.5 items-center gap-2 rounded-[var(--radius-item)] border border-[var(--glass-border)] bg-[var(--control-bg)] px-2.5">
                 <MagnifyingGlass
                   size={13}
                   weight="regular"
@@ -264,7 +268,7 @@ export function Dropdown<T extends string = string>({
 
             <div
               role="listbox"
-              className="opal-scroll max-h-52 overflow-y-auto flex flex-col gap-0.5"
+              className="opal-scroll flex max-h-52 flex-col gap-0.5 overflow-y-auto"
             >
               {filtered.length === 0 ? (
                 <div className="px-2.5 py-3 text-center text-[12.5px] text-[var(--text-muted)]">
@@ -288,7 +292,7 @@ export function Dropdown<T extends string = string>({
                         isHighlighted
                           ? "bg-[var(--glass-bg-hover)] text-[var(--text-primary)]"
                           : "text-[var(--text-secondary)]",
-                        isSelected ? "text-[var(--text-primary)] font-medium" : "",
+                        isSelected ? "font-medium text-[var(--text-primary)]" : "",
                         opt.disabled
                           ? "opacity-40 cursor-not-allowed"
                           : "cursor-pointer",

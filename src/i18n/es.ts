@@ -97,9 +97,10 @@ export const es: Messages = {
   showcase: {
     eyebrow: "Solo desarrollo",
     title: "Sistema de diseño",
-    subtitle: "Superficies, controles y todos sus estados en un solo lugar.",
+    subtitle: "Superficies ópticas Liquid Glass, controles y todos sus estados.",
     devBadge: "DEV",
     sections: {
+      refraction: "Refracción directa sobre el panorama",
       palette: "Loaders y tokens",
       surfaces: "Superficies de vidrio",
       buttons: "Botones",
@@ -110,6 +111,11 @@ export const es: Messages = {
       typography: "Tipografía",
     },
     labels: {
+      refractionOn: "Refracción SVG activa",
+      refractionOff: "Fallback CSS",
+      refractionHint:
+        "Pasa el cursor sobre las superficies y alterna entre lente SVG y fallback CSS para comparar la curvatura óptica.",
+      lensPill: "Lente óptica",
       subtle: "Sutil",
       default: "Estándar",
       elevated: "Elevada",
@@ -141,7 +147,7 @@ export const es: Messages = {
       progressError: "Falló la verificación del archivo",
       openModal: "Abrir modal",
       modalTitle: "Confirmar acción",
-      modalDescription: "Diálogo de vidrio con desenfoque y cierre por teclado.",
+      modalDescription: "Diálogo de vidrio líquido con refracción profunda.",
       modalBody:
         "Pulsa Escape o haz clic fuera del diálogo para cerrarlo sin aplicar cambios.",
       tooltipTop: "Arriba",

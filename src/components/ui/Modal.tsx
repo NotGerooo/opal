@@ -25,7 +25,7 @@ const SIZE_CLASSES: Record<ModalSize, string> = {
   lg: "max-w-[580px]",
 };
 
-/** Diálogo modal Liquid Glass confinado a la ventana con cierre por Escape. */
+/** Diálogo modal Liquid Glass con refracción profunda y cierre por Escape. */
 export function Modal({
   open,
   onClose,
@@ -78,7 +78,7 @@ export function Modal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18, ease: EASE_OUT_QUART }}
             onClick={onClose}
-            className="absolute inset-0 bg-[var(--overlay-bg)] backdrop-blur-[4px]"
+            className="absolute inset-0 bg-[var(--overlay-bg)] backdrop-blur-[2px]"
           />
 
           <motion.div
@@ -108,11 +108,11 @@ export function Modal({
 
               <IconButton
                 size="sm"
-                variant="ghost"
+                variant="secondary"
                 aria-label={closeLabel}
                 title={closeLabel}
                 onClick={onClose}
-                icon={<X size={14} weight="regular" />}
+                icon={<X size={13} weight="regular" />}
               />
             </div>
 

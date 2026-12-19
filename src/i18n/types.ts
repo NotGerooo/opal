@@ -98,6 +98,7 @@ export interface Messages {
     subtitle: string;
     devBadge: string;
     sections: {
+      refraction: string;
       palette: string;
       surfaces: string;
       buttons: string;
@@ -108,6 +109,10 @@ export interface Messages {
       typography: string;
     };
     labels: {
+      refractionOn: string;
+      refractionOff: string;
+      refractionHint: string;
+      lensPill: string;
       subtle: string;
       default: string;
       elevated: string;

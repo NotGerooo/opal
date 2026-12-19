@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import {
   Bell,
   DownloadSimple,
+  Drop,
   GearSix,
   MagnifyingGlass,
   Moon,
@@ -32,14 +33,18 @@ import type { Messages } from "../i18n";
 interface DevShowcaseProps {
   messages: Messages;
   resolvedTheme: ResolvedTheme;
+  refractionEnabled: boolean;
   onToggleTheme: () => void;
+  onToggleRefraction: () => void;
 }
 
-/** Página temporal (solo DEV) para revisar todos los componentes y estados. */
+/** Página temporal (solo DEV) para revisar Liquid Glass óptico y estados. */
 export function DevShowcase({
   messages,
   resolvedTheme,
+  refractionEnabled,
   onToggleTheme,
+  onToggleRefraction,
 }: DevShowcaseProps) {
   const [name, setName] = useState("");
   const [selectedLoader, setSelectedLoader] = useState<LoaderId | null>("fabric");
@@ -79,7 +84,7 @@ export function DevShowcase({
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--divider-color)] pb-5">
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
-              <span className="rounded-[var(--radius-item)] border border-[var(--glass-border-strong)] bg-[var(--control-bg)] px-2 py-0.5 text-[10.5px] font-semibold tracking-[0.06em] text-[var(--text-secondary)]">
+              <span className="opal-glass-control rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold tracking-[0.06em] text-[var(--text-primary)]">
                 {messages.showcase.devBadge}
               </span>
               <span className="text-[11.5px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
@@ -94,26 +99,82 @@ export function DevShowcase({
             </p>
           </div>
 
-          <Button
-            variant="secondary"
-            size="sm"
-            leftIcon={
-              resolvedTheme === "dark" ? (
-                <Sun size={14} weight="regular" />
-              ) : (
-                <Moon size={14} weight="regular" />
-              )
-            }
-            onClick={onToggleTheme}
-          >
-            {resolvedTheme === "dark"
-              ? messages.showcase.labels.themeLight
-              : messages.showcase.labels.themeDark}
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="secondary"
+              size="sm"
+              leftIcon={<Drop size={14} weight={refractionEnabled ? "fill" : "regular"} />}
+              onClick={onToggleRefraction}
+            >
+              {refractionEnabled
+                ? messages.showcase.labels.refractionOn
+                : messages.showcase.labels.refractionOff}
+            </Button>
+
+            <Button
+              variant="secondary"
+              size="sm"
+              leftIcon={
+                resolvedTheme === "dark" ? (
+                  <Sun size={14} weight="regular" />
+                ) : (
+                  <Moon size={14} weight="regular" />
+                )
+              }
+              onClick={onToggleTheme}
+            >
+              {resolvedTheme === "dark"
+                ? messages.showcase.labels.themeLight
+                : messages.showcase.labels.themeDark}
+            </Button>
+          </div>
         </div>
 
+        {/* 0. Lentes ópticas directas sobre el panorama */}
+        <section className="flex flex-col gap-3">
+          <h2 className="font-display text-[15px] font-medium text-[var(--text-primary)]">
+            {messages.showcase.sections.refraction}
+          </h2>
+          <p className="text-[12.5px] text-[var(--text-muted)]">
+            {messages.showcase.labels.refractionHint}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <GlassSurface
+              interactive
+              className="flex h-12 items-center gap-2.5 rounded-full px-5 text-[13.5px] font-medium text-[var(--text-primary)]"
+            >
+              <Drop size={15} weight="regular" />
+              <span>{messages.showcase.labels.lensPill}</span>
+            </GlassSurface>
+
+            <Button
+              variant="secondary"
+              size="lg"
+              leftIcon={<Play size={14} weight="fill" />}
+            >
+              {messages.showcase.labels.secondary}
+            </Button>
+
+            <IconButton
+              variant="secondary"
+              size="lg"
+              aria-label={messages.showcase.labels.secondary}
+              icon={<Bell size={17} weight="regular" />}
+            />
+
+            <Button
+              variant="primary"
+              size="lg"
+              leftIcon={<Play size={14} weight="fill" />}
+            >
+              {messages.showcase.labels.primary}
+            </Button>
+          </div>
+        </section>
+
         {/* 1. Paleta de loaders */}
-        <section className="flex flex-col gap-3.5">
+        <section className="flex flex-col gap-3.5 border-t border-[var(--divider-color)] pt-7">
           <h2 className="font-display text-[15px] font-medium text-[var(--text-primary)]">
             {messages.showcase.sections.palette}
           </h2>
@@ -134,25 +195,25 @@ export function DevShowcase({
           <h2 className="font-display text-[15px] font-medium text-[var(--text-primary)]">
             {messages.showcase.sections.surfaces}
           </h2>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            <GlassSurface variant="subtle" className="p-4 text-[13px] text-[var(--text-secondary)]">
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+            <GlassSurface variant="subtle" className="p-5 text-[13px] text-[var(--text-secondary)]">
               {messages.showcase.labels.subtle}
             </GlassSurface>
-            <GlassSurface variant="default" interactive className="p-4 text-[13px] text-[var(--text-primary)]">
+            <GlassSurface variant="default" interactive className="p-5 text-[13px] text-[var(--text-primary)]">
               {messages.showcase.labels.default}
             </GlassSurface>
-            <GlassSurface variant="elevated" className="p-4 text-[13px] text-[var(--text-primary)]">
+            <GlassSurface variant="elevated" className="p-5 text-[13px] text-[var(--text-primary)]">
               {messages.showcase.labels.elevated}
             </GlassSurface>
           </div>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            <GlassSurface loading className="p-4 text-[13px] text-[var(--text-secondary)]">
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+            <GlassSurface loading className="p-5 text-[13px] text-[var(--text-secondary)]">
               {messages.showcase.labels.loadingState}
             </GlassSurface>
-            <GlassSurface error className="p-4 text-[13px] text-[var(--state-error)]">
+            <GlassSurface error className="p-5 text-[13px] text-[var(--state-error)]">
               {messages.showcase.labels.errorState}
             </GlassSurface>
-            <GlassSurface disabled className="p-4 text-[13px] text-[var(--text-secondary)]">
+            <GlassSurface disabled className="p-5 text-[13px] text-[var(--text-secondary)]">
               {messages.showcase.labels.disabledState}
             </GlassSurface>
           </div>
